@@ -1,0 +1,433 @@
+INFO 2026-02-14 13:30:51 autoreload 15176 18948 Watching for file changes with StatReloader
+WARNING 2026-02-14 13:31:10 log 15176 3636 Not Found: /
+WARNING 2026-02-14 13:31:10 basehttp 15176 3636 "GET / HTTP/1.1" 404 179
+WARNING 2026-02-14 13:31:10 log 15176 3636 Not Found: /favicon.ico
+WARNING 2026-02-14 13:31:10 basehttp 15176 3636 "GET /favicon.ico HTTP/1.1" 404 179
+INFO 2026-02-14 13:38:57 autoreload 15372 27112 Watching for file changes with StatReloader
+INFO 2026-02-14 13:39:16 model_utils 15372 18768 Loading artifacts from artifacts
+INFO 2026-02-14 13:39:16 model_utils 15372 18768 Artifacts loaded successfully: xgboost v?
+INFO 2026-02-14 13:39:16 basehttp 15372 18768 "GET /api/health HTTP/1.1" 200 91
+ERROR 2026-02-14 13:39:23 views 15372 18768 Failed to load model info: no such table: model_metadata
+Traceback (most recent call last):
+  File "C:\Users\ayebk\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\db\backends\utils.py", line 84, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\db\backends\sqlite3\base.py", line 423, in execute
+    return Database.Cursor.execute(self, query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: model_metadata
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ayebk\Downloads\files\api\views.py", line 147, in model_info_view
+    info = get_model_info()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\api\services.py", line 69, in get_model_info
+    ModelMetadata.objects.update_or_create(
+  File "C:\Users\ayebk\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\db\models\manager.py", line 85, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\db\models\query.py", line 608, in update_or_create
+    obj, created = self.select_for_update().get_or_create(defaults, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\db\models\query.py", line 581, in get_or_create
+    return self.get(**kwargs), False
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\db\models\query.py", line 431, in get
+    num = len(clone)
+          ^^^^^^^^^^
+  File "C:\Users\ayebk\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\db\models\query.py", line 262, in __len__
+    self._fetch_all()
+  File "C:\Users\ayebk\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\db\models\query.py", line 1324, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\db\models\query.py", line 51, in __iter__
+    results = compiler.execute_sql(chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\db\models\sql\compiler.py", line 1175, in execute_sql
+    cursor.execute(sql, params)
+  File "C:\Users\ayebk\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\db\backends\utils.py", line 66, in execute
+    return self._execute_with_wrappers(sql, params, many=False, executor=self._execute)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\db\backends\utils.py", line 75, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\db\backends\utils.py", line 79, in _execute
+    with self.db.wrap_database_errors:
+  File "C:\Users\ayebk\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\db\utils.py", line 90, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "C:\Users\ayebk\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\db\backends\utils.py", line 84, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\db\backends\sqlite3\base.py", line 423, in execute
+    return Database.Cursor.execute(self, query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: no such table: model_metadata
+ERROR 2026-02-14 13:39:23 log 15372 18768 Internal Server Error: /api/model/info
+ERROR 2026-02-14 13:39:23 basehttp 15372 18768 "GET /api/model/info HTTP/1.1" 500 66
+INFO 2026-02-14 13:39:46 views 15372 18768 Prediction request: anonymous
+WARNING 2026-02-14 13:39:46 views 15372 18768 Could not persist prediction: no such table: users
+INFO 2026-02-14 13:39:46 views 15372 18768 Prediction completed: High in 26.20ms
+INFO 2026-02-14 13:39:46 basehttp 15372 18768 "POST /api/predict HTTP/1.1" 200 926
+INFO 2026-02-14 13:41:44 views 15372 11848 Prediction request: anonymous
+INFO 2026-02-14 13:41:44 views 15372 11848 Prediction completed: Low in 47.97ms
+INFO 2026-02-14 13:41:44 basehttp 15372 11848 "POST /api/predict HTTP/1.1" 200 158
+INFO 2026-02-14 13:42:02 views 15372 11848 Prediction request: anonymous
+INFO 2026-02-14 13:42:02 views 15372 11848 Prediction completed: Medium in 124.04ms
+INFO 2026-02-14 13:42:02 basehttp 15372 11848 "POST /api/predict HTTP/1.1" 200 168
+INFO 2026-02-14 13:42:10 views 15372 11848 Batch prediction request: 2 employees
+INFO 2026-02-14 13:42:10 views 15372 11848 Batch completed: 2 predictions in 117.40ms, 0 unsaved
+INFO 2026-02-14 13:42:10 basehttp 15372 11848 "POST /api/predict/batch HTTP/1.1" 200 538
+INFO 2026-02-14 13:42:20 views 15372 11848 Batch prediction request: 2 employees
+INFO 2026-02-14 13:42:20 views 15372 11848 Batch completed: 2 predictions in 129.08ms, 0 unsaved
+INFO 2026-02-14 13:42:20 basehttp 15372 11848 "POST /api/predict/batch HTTP/1.1" 200 539
+INFO 2026-02-14 13:44:33 views 15372 30040 Batch prediction request: 2 employees
+INFO 2026-02-14 13:44:33 views 15372 30040 Batch completed: 2 predictions in 147.27ms, 0 unsaved
+INFO 2026-02-14 13:44:33 basehttp 15372 30040 "POST /api/predict/batch HTTP/1.1" 200 539
+INFO 2026-02-14 14:05:17 autoreload 15372 27112 C:\Users\ayebk\Downloads\files\ml_pipeline\model_utils.py changed, reloading.
+INFO 2026-02-14 14:05:18 autoreload 3636 12700 Watching for file changes with StatReloader
+INFO 2026-02-14 14:05:28 autoreload 3636 12700 C:\Users\ayebk\Downloads\files\ml_pipeline\model_utils.py changed, reloading.
+INFO 2026-02-14 14:05:28 autoreload 23596 24764 Watching for file changes with StatReloader
+INFO 2026-02-14 14:08:29 autoreload 3948 22536 Watching for file changes with StatReloader
+INFO 2026-02-14 14:08:48 autoreload 14332 3048 Watching for file changes with StatReloader
+INFO 2026-02-14 14:09:01 views 14332 6056 Prediction request: anonymous
+INFO 2026-02-14 14:09:01 model_utils 14332 6056 Loading artifacts from artifacts
+INFO 2026-02-14 14:09:01 model_utils 14332 6056 Artifacts loaded successfully: xgboost v?
+INFO 2026-02-14 14:09:01 views 14332 6056 Prediction completed: Low in 237.08ms
+INFO 2026-02-14 14:09:01 basehttp 14332 6056 "POST /api/predict HTTP/1.1" 200 159
+INFO 2026-02-14 14:09:09 views 14332 6056 Prediction request: anonymous
+INFO 2026-02-14 14:09:09 views 14332 6056 Prediction completed: Medium in 96.72ms
+INFO 2026-02-14 14:09:09 basehttp 14332 6056 "POST /api/predict HTTP/1.1" 200 170
+INFO 2026-02-14 14:09:31 views 14332 6056 Prediction request: anonymous
+INFO 2026-02-14 14:09:31 views 14332 6056 Prediction completed: High in 80.69ms
+INFO 2026-02-14 14:09:31 basehttp 14332 6056 "POST /api/predict HTTP/1.1" 200 925
+INFO 2026-02-14 15:02:31 autoreload 14332 3048 C:\Users\ayebk\Downloads\files\ml_pipeline\model_utils.py changed, reloading.
+INFO 2026-02-14 15:02:33 autoreload 14836 29720 Watching for file changes with StatReloader
+INFO 2026-02-14 18:25:27 autoreload 24452 7516 Watching for file changes with StatReloader
+WARNING 2026-02-14 18:32:41 log 24452 17496 Bad Request: /api/predict
+WARNING 2026-02-14 18:32:41 basehttp 24452 17496 "POST /api/predict HTTP/1.1" 400 158
+INFO 2026-02-14 18:32:57 autoreload 24452 7516 C:\Users\ayebk\Downloads\files\api\serializers.py changed, reloading.
+INFO 2026-02-14 18:32:58 autoreload 1152 24620 Watching for file changes with StatReloader
+INFO 2026-02-14 18:37:57 autoreload 20580 25840 Watching for file changes with StatReloader
+INFO 2026-02-14 18:49:58 views 20580 24932 Prediction request: anonymous
+INFO 2026-02-14 18:49:58 model_utils 20580 24932 Loading artifacts from artifacts
+INFO 2026-02-14 18:49:58 model_utils 20580 24932 Artifacts loaded successfully: xgboost v?
+INFO 2026-02-14 18:49:59 views 20580 24932 Prediction completed: High in 467.18ms
+INFO 2026-02-14 18:49:59 basehttp 20580 24932 "POST /api/predict HTTP/1.1" 200 436
+INFO 2026-02-21 18:42:11 model_utils 26320 2608 Loading artifacts from artifacts
+INFO 2026-02-21 18:42:12 model_utils 26320 2608 Artifacts loaded successfully: xgboost v?
+INFO 2026-02-21 18:42:12 views 26320 2608 Prediction request: test_user_001
+INFO 2026-02-21 18:42:12 views 26320 2608 Prediction completed: High in 95.87ms
+INFO 2026-02-21 18:42:12 views 26320 2608 Batch prediction request: 2 employees
+INFO 2026-02-21 18:42:12 views 26320 2608 Batch completed: 2 predictions in 150.79ms, 0 unsaved
+INFO 2026-02-21 18:42:12 views 26320 2608 Prediction request: test_user_001
+INFO 2026-02-21 18:42:12 views 26320 2608 Prediction completed: High in 72.80ms
+INFO 2026-02-21 18:42:13 views 26320 2608 Prediction request: anonymous
+INFO 2026-02-21 18:42:13 views 26320 2608 Prediction completed: High in 1.23ms
+INFO 2026-02-21 18:45:09 model_utils 28320 12484 Loading artifacts from artifacts
+INFO 2026-02-21 18:45:10 model_utils 28320 12484 Artifacts loaded successfully: xgboost v?
+INFO 2026-02-21 18:45:10 views 28320 12484 Prediction request: test_user_001
+INFO 2026-02-21 18:45:10 views 28320 12484 Prediction completed: High in 83.59ms
+INFO 2026-02-21 18:45:10 views 28320 12484 Batch prediction request: 2 employees
+INFO 2026-02-21 18:45:10 views 28320 12484 Batch completed: 2 predictions in 111.72ms, 0 unsaved
+INFO 2026-02-21 18:45:10 views 28320 12484 Prediction request: test_user_001
+INFO 2026-02-21 18:45:10 views 28320 12484 Prediction completed: High in 49.16ms
+INFO 2026-02-21 18:45:10 views 28320 12484 Prediction request: anonymous
+INFO 2026-02-21 18:45:10 views 28320 12484 Prediction completed: High in 0.79ms
+INFO 2026-02-21 19:02:10 model_utils 2472 27104 Loading artifacts from artifacts
+INFO 2026-02-21 19:02:10 model_utils 2472 27104 Artifacts loaded successfully: xgboost v?
+INFO 2026-02-21 19:02:10 views 2472 27104 Prediction request: anonymous
+INFO 2026-02-21 19:02:10 views 2472 27104 Prediction completed: High in 0.49ms
+INFO 2026-02-21 19:02:25 model_utils 29096 11668 Loading artifacts from artifacts
+INFO 2026-02-21 19:02:25 model_utils 29096 11668 Artifacts loaded successfully: xgboost v?
+ERROR 2026-02-21 19:02:25 exception 29096 11668 Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+WARNING 2026-02-21 19:02:25 log 29096 11668 Bad Request: /api/health
+ERROR 2026-02-21 19:02:25 exception 29096 11668 Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+WARNING 2026-02-21 19:02:25 log 29096 11668 Bad Request: /api/predict
+ERROR 2026-02-21 19:02:25 exception 29096 11668 Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+WARNING 2026-02-21 19:02:25 log 29096 11668 Bad Request: /api/predict/batch
+ERROR 2026-02-21 19:02:25 exception 29096 11668 Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+WARNING 2026-02-21 19:02:25 log 29096 11668 Bad Request: /api/model/feature-importance
+ERROR 2026-02-21 19:02:25 exception 29096 11668 Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+WARNING 2026-02-21 19:02:25 log 29096 11668 Bad Request: /api/model/info
+ERROR 2026-02-21 19:02:25 exception 29096 11668 Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+WARNING 2026-02-21 19:02:25 log 29096 11668 Bad Request: /api/predict
+INFO 2026-02-21 19:02:45 model_utils 29912 26132 Loading artifacts from artifacts
+INFO 2026-02-21 19:02:45 model_utils 29912 26132 Artifacts loaded successfully: xgboost v?
+INFO 2026-02-21 19:02:45 views 29912 26132 Prediction request: test_user_001
+INFO 2026-02-21 19:02:45 views 29912 26132 Prediction completed: High in 50.17ms
+INFO 2026-02-21 19:02:45 views 29912 26132 Batch prediction request: 2 employees
+INFO 2026-02-21 19:02:45 views 29912 26132 Batch completed: 2 predictions in 93.79ms, 0 unsaved
+INFO 2026-02-21 19:02:45 views 29912 26132 Prediction request: test_user_001
+INFO 2026-02-21 19:02:45 views 29912 26132 Prediction completed: High in 51.71ms
+INFO 2026-02-21 19:03:00 autoreload 10136 28140 Watching for file changes with StatReloader
+INFO 2026-02-21 19:20:54 views 10136 28060 Prediction request: anonymous
+INFO 2026-02-21 19:20:54 model_utils 10136 28060 Loading artifacts from artifacts
+INFO 2026-02-21 19:20:54 model_utils 10136 28060 Artifacts loaded successfully: xgboost v?
+INFO 2026-02-21 19:20:54 views 10136 28060 Prediction completed: High in 176.32ms
+INFO 2026-02-21 19:20:54 basehttp 10136 28060 "POST /api/predict HTTP/1.1" 200 436
+INFO 2026-02-25 10:28:04 autoreload 24372 2700 Watching for file changes with StatReloader
+INFO 2026-02-25 10:28:15 basehttp 24372 5172 "GET /swagger/ HTTP/1.1" 200 2164
+WARNING 2026-02-25 10:28:15 log 24372 5172 Not Found: /static/drf-yasg/style.css
+WARNING 2026-02-25 10:28:15 log 24372 24280 Not Found: /static/drf-yasg/swagger-ui-dist/swagger-ui.css
+WARNING 2026-02-25 10:28:15 log 24372 708 Not Found: /static/drf-yasg/swagger-ui-dist/swagger-ui-bundle.js
+WARNING 2026-02-25 10:28:15 basehttp 24372 5172 "GET /static/drf-yasg/style.css HTTP/1.1" 404 179
+WARNING 2026-02-25 10:28:15 basehttp 24372 24280 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui.css HTTP/1.1" 404 179
+WARNING 2026-02-25 10:28:15 basehttp 24372 708 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-bundle.js HTTP/1.1" 404 179
+WARNING 2026-02-25 10:28:15 log 24372 708 Not Found: /static/drf-yasg/swagger-ui-dist/swagger-ui-standalone-preset.js
+WARNING 2026-02-25 10:28:15 log 24372 24280 Not Found: /static/drf-yasg/insQ.min.js
+WARNING 2026-02-25 10:28:15 log 24372 5172 Not Found: /static/drf-yasg/immutable.min.js
+WARNING 2026-02-25 10:28:15 basehttp 24372 708 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-standalone-preset.js HTTP/1.1" 404 179
+WARNING 2026-02-25 10:28:15 basehttp 24372 24280 "GET /static/drf-yasg/insQ.min.js HTTP/1.1" 404 179
+WARNING 2026-02-25 10:28:15 basehttp 24372 5172 "GET /static/drf-yasg/immutable.min.js HTTP/1.1" 404 179
+WARNING 2026-02-25 10:28:15 log 24372 5172 Not Found: /static/drf-yasg/swagger-ui-init.js
+WARNING 2026-02-25 10:28:15 basehttp 24372 5172 "GET /static/drf-yasg/swagger-ui-init.js HTTP/1.1" 404 179
+WARNING 2026-02-25 10:28:15 log 24372 5172 Not Found: /static/drf-yasg/swagger-ui-dist/favicon-32x32.png
+WARNING 2026-02-25 10:28:15 basehttp 24372 5172 "GET /static/drf-yasg/swagger-ui-dist/favicon-32x32.png HTTP/1.1" 404 179
+INFO 2026-02-25 10:28:27 basehttp 24372 5172 "GET /swagger/ HTTP/1.1" 200 2164
+WARNING 2026-02-25 10:28:27 log 24372 5172 Not Found: /static/drf-yasg/style.css
+WARNING 2026-02-25 10:28:27 log 24372 24280 Not Found: /static/drf-yasg/swagger-ui-dist/swagger-ui.css
+WARNING 2026-02-25 10:28:27 log 24372 708 Not Found: /static/drf-yasg/swagger-ui-dist/swagger-ui-bundle.js
+WARNING 2026-02-25 10:28:27 log 24372 8360 Not Found: /static/drf-yasg/swagger-ui-dist/swagger-ui-standalone-preset.js
+WARNING 2026-02-25 10:28:27 basehttp 24372 5172 "GET /static/drf-yasg/style.css HTTP/1.1" 404 179
+WARNING 2026-02-25 10:28:27 basehttp 24372 24280 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui.css HTTP/1.1" 404 179
+WARNING 2026-02-25 10:28:27 log 24372 21840 Not Found: /static/drf-yasg/insQ.min.js
+WARNING 2026-02-25 10:28:27 basehttp 24372 708 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-bundle.js HTTP/1.1" 404 179
+WARNING 2026-02-25 10:28:27 log 24372 24980 Not Found: /static/drf-yasg/immutable.min.js
+WARNING 2026-02-25 10:28:27 basehttp 24372 8360 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-standalone-preset.js HTTP/1.1" 404 179
+WARNING 2026-02-25 10:28:27 log 24372 5172 Not Found: /static/drf-yasg/swagger-ui-init.js
+WARNING 2026-02-25 10:28:27 basehttp 24372 21840 "GET /static/drf-yasg/insQ.min.js HTTP/1.1" 404 179
+WARNING 2026-02-25 10:28:27 basehttp 24372 24980 "GET /static/drf-yasg/immutable.min.js HTTP/1.1" 404 179
+WARNING 2026-02-25 10:28:27 basehttp 24372 5172 "GET /static/drf-yasg/swagger-ui-init.js HTTP/1.1" 404 179
+INFO 2026-02-25 10:29:45 autoreload 27576 14552 Watching for file changes with StatReloader
+INFO 2026-02-25 10:32:22 basehttp 27576 26140 "GET /swagger/ HTTP/1.1" 200 2164
+INFO 2026-02-25 10:32:22 basehttp 27576 26140 "GET /static/drf-yasg/style.css HTTP/1.1" 200 1047
+INFO 2026-02-25 10:32:32 basehttp 27576 27280 "GET /swagger/ HTTP/1.1" 200 2164
+INFO 2026-02-25 10:32:32 basehttp 27576 27280 "GET /static/drf-yasg/style.css HTTP/1.1" 200 1047
+INFO 2026-02-25 10:32:32 basehttp 27576 27280 "GET /static/drf-yasg/insQ.min.js HTTP/1.1" 200 2093
+INFO 2026-02-25 10:32:32 basehttp 27576 14740 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui.css HTTP/1.1" 200 145206
+INFO 2026-02-25 10:32:32 basehttp 27576 9024 "GET /static/drf-yasg/swagger-ui-init.js HTTP/1.1" 200 14964
+INFO 2026-02-25 10:32:32 basehttp 27576 20068 "GET /static/drf-yasg/immutable.min.js HTTP/1.1" 200 56904
+INFO 2026-02-25 10:32:32 basehttp 27576 27460 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-standalone-preset.js HTTP/1.1" 200 322863
+INFO 2026-02-25 10:32:32 basehttp 27576 26728 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-bundle.js HTTP/1.1" 200 1046583
+INFO 2026-02-25 10:32:32 basehttp 27576 26728 "GET /swagger/?format=openapi HTTP/1.1" 200 1715
+INFO 2026-02-25 10:32:32 basehttp 27576 26728 "GET /swagger/ HTTP/1.1" 200 2164
+INFO 2026-02-25 10:32:33 basehttp 27576 26728 "GET /swagger/?format=openapi HTTP/1.1" 200 1715
+INFO 2026-02-25 10:36:03 autoreload 20152 16596 Watching for file changes with StatReloader
+WARNING 2026-02-25 10:36:36 log 27576 26728 Not Found: /
+WARNING 2026-02-25 10:36:36 basehttp 27576 26728 "GET / HTTP/1.1" 404 2573
+WARNING 2026-02-25 10:36:36 log 27576 26728 Not Found: /favicon.ico
+WARNING 2026-02-25 10:36:36 basehttp 27576 26728 "GET /favicon.ico HTTP/1.1" 404 2624
+INFO 2026-02-25 10:36:37 basehttp 27576 13652 "GET /swagger/ HTTP/1.1" 200 2164
+WARNING 2026-02-25 10:36:42 log 27576 26728 Not Found: /
+WARNING 2026-02-25 10:36:42 basehttp 27576 26728 "GET / HTTP/1.1" 404 2573
+WARNING 2026-02-25 10:36:47 log 27576 26728 Not Found: /docs
+WARNING 2026-02-25 10:36:47 basehttp 27576 26728 "GET /docs HTTP/1.1" 404 2603
+INFO 2026-02-25 10:36:57 basehttp 27576 26728 "GET /swagger/ HTTP/1.1" 200 2164
+INFO 2026-02-25 10:36:57 basehttp 27576 26728 "GET /static/drf-yasg/style.css HTTP/1.1" 304 0
+INFO 2026-02-25 10:36:57 basehttp 27576 26728 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui.css HTTP/1.1" 304 0
+INFO 2026-02-25 10:36:57 basehttp 27576 9024 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-bundle.js HTTP/1.1" 304 0
+INFO 2026-02-25 10:36:57 basehttp 27576 27460 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-standalone-preset.js HTTP/1.1" 304 0
+INFO 2026-02-25 10:36:57 basehttp 27576 20068 "GET /static/drf-yasg/insQ.min.js HTTP/1.1" 304 0
+INFO 2026-02-25 10:36:57 basehttp 27576 26728 "GET /static/drf-yasg/immutable.min.js HTTP/1.1" 304 0
+INFO 2026-02-25 10:36:57 basehttp 27576 14740 "GET /static/drf-yasg/swagger-ui-init.js HTTP/1.1" 304 0
+INFO 2026-02-25 10:36:57 basehttp 27576 14740 "GET /swagger/?format=openapi HTTP/1.1" 200 1715
+INFO 2026-02-25 10:38:46 autoreload 20152 16596 C:\Users\ayebk\Downloads\files\api\views.py changed, reloading.
+INFO 2026-02-25 10:38:47 autoreload 27576 14552 C:\Users\ayebk\Downloads\files\mental_health_backend\settings.py changed, reloading.
+INFO 2026-02-25 10:38:47 autoreload 27360 10196 Watching for file changes with StatReloader
+INFO 2026-02-25 10:38:48 autoreload 24532 9296 Watching for file changes with StatReloader
+INFO 2026-02-25 10:39:01 basehttp 27360 10120 "GET /swagger/ HTTP/1.1" 200 2164
+INFO 2026-02-25 10:39:01 basehttp 27360 10120 "GET /swagger/?format=openapi HTTP/1.1" 200 1715
+ERROR 2026-02-25 11:05:42 log 27360 16800 Internal Server Error: /api/predict/burnout
+Traceback (most recent call last):
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\db\backends\utils.py", line 84, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\db\backends\sqlite3\base.py", line 423, in execute
+    return Database.Cursor.execute(self, query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: auth_user
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\core\handlers\exception.py", line 47, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\core\handlers\base.py", line 181, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\views\decorators\csrf.py", line 54, in wrapped_view
+    return view_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\views\generic\base.py", line 70, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\rest_framework\views.py", line 497, in dispatch
+    self.initial(request, *args, **kwargs)
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\rest_framework\views.py", line 414, in initial
+    self.perform_authentication(request)
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\rest_framework\views.py", line 324, in perform_authentication
+    request.user
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\rest_framework\request.py", line 227, in user
+    self._authenticate()
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\rest_framework\request.py", line 380, in _authenticate
+    user_auth_tuple = authenticator.authenticate(self)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\rest_framework\authentication.py", line 87, in authenticate
+    return self.authenticate_credentials(userid, password, request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\rest_framework\authentication.py", line 98, in authenticate_credentials
+    user = authenticate(request=request, **credentials)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\views\decorators\debug.py", line 42, in sensitive_variables_wrapper
+    return func(*func_args, **func_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\contrib\auth\__init__.py", line 76, in authenticate
+    user = backend.authenticate(request, **credentials)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\contrib\auth\backends.py", line 42, in authenticate
+    user = UserModel._default_manager.get_by_natural_key(username)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\contrib\auth\base_user.py", line 45, in get_by_natural_key
+    return self.get(**{self.model.USERNAME_FIELD: username})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\db\models\manager.py", line 85, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\db\models\query.py", line 431, in get
+    num = len(clone)
+          ^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\db\models\query.py", line 262, in __len__
+    self._fetch_all()
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\db\models\query.py", line 1324, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\db\models\query.py", line 51, in __iter__
+    results = compiler.execute_sql(chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\db\models\sql\compiler.py", line 1175, in execute_sql
+    cursor.execute(sql, params)
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\db\backends\utils.py", line 98, in execute
+    return super().execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\db\backends\utils.py", line 66, in execute
+    return self._execute_with_wrappers(sql, params, many=False, executor=self._execute)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\db\backends\utils.py", line 75, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\db\backends\utils.py", line 79, in _execute
+    with self.db.wrap_database_errors:
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\db\utils.py", line 90, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\db\backends\utils.py", line 84, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ayebk\Downloads\files\.venv\Lib\site-packages\django\db\backends\sqlite3\base.py", line 423, in execute
+    return Database.Cursor.execute(self, query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: no such table: auth_user
+ERROR 2026-02-25 11:05:42 basehttp 27360 16800 "POST /api/predict/burnout HTTP/1.1" 500 26709
+INFO 2026-02-25 11:08:55 autoreload 24532 9296 C:\Users\ayebk\Downloads\files\api\views.py changed, reloading.
+INFO 2026-02-25 11:08:55 autoreload 27360 10196 C:\Users\ayebk\Downloads\files\api\views.py changed, reloading.
+INFO 2026-02-25 11:08:56 autoreload 9640 2676 Watching for file changes with StatReloader
+INFO 2026-02-25 11:08:56 autoreload 17572 11396 Watching for file changes with StatReloader
+INFO 2026-02-25 11:09:43 basehttp 9640 8360 "GET /swagger/ HTTP/1.1" 200 2164
+INFO 2026-02-25 11:09:43 basehttp 9640 8360 "GET /static/drf-yasg/style.css HTTP/1.1" 304 0
+INFO 2026-02-25 11:09:43 basehttp 9640 2480 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui.css HTTP/1.1" 304 0
+INFO 2026-02-25 11:09:43 basehttp 9640 5804 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-bundle.js HTTP/1.1" 304 0
+INFO 2026-02-25 11:09:43 basehttp 9640 8360 "GET /static/drf-yasg/swagger-ui-init.js HTTP/1.1" 304 0
+INFO 2026-02-25 11:09:43 basehttp 9640 25116 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-standalone-preset.js HTTP/1.1" 304 0
+INFO 2026-02-25 11:09:43 basehttp 9640 1408 "GET /static/drf-yasg/insQ.min.js HTTP/1.1" 304 0
+INFO 2026-02-25 11:09:43 basehttp 9640 24528 "GET /static/drf-yasg/immutable.min.js HTTP/1.1" 304 0
+INFO 2026-02-25 11:09:43 basehttp 9640 24528 "GET /swagger/?format=openapi HTTP/1.1" 200 1715
+INFO 2026-02-25 11:10:02 autoreload 21632 23560 Watching for file changes with StatReloader
+WARNING 2026-02-25 11:10:06 log 9640 24528 Not Found: /
+WARNING 2026-02-25 11:10:06 basehttp 9640 24528 "GET / HTTP/1.1" 404 2573
+INFO 2026-02-25 11:10:12 basehttp 9640 24528 "GET /swagger/ HTTP/1.1" 200 2164
+INFO 2026-02-25 11:10:12 basehttp 9640 24528 "GET /swagger/?format=openapi HTTP/1.1" 200 1715
+INFO 2026-02-25 11:11:32 autoreload 9212 11292 Watching for file changes with StatReloader
+WARNING 2026-02-25 11:12:15 log 9640 24528 Not Found: /
+WARNING 2026-02-25 11:12:15 basehttp 9640 24528 "GET / HTTP/1.1" 404 2573
+INFO 2026-02-25 11:12:17 basehttp 9640 26440 "GET /swagger/?format=openapi HTTP/1.1" 200 1715
+INFO 2026-02-25 11:12:22 basehttp 9640 24528 "GET /swagger/ HTTP/1.1" 200 2164
+INFO 2026-02-25 11:12:22 basehttp 9640 24528 "GET /swagger/?format=openapi HTTP/1.1" 200 1715
+INFO 2026-02-25 11:12:53 basehttp 9640 26440 "GET /swagger/?format=openapi HTTP/1.1" 200 1715
+INFO 2026-02-25 11:13:09 basehttp 9640 26440 "GET /swagger/?format=openapi HTTP/1.1" 200 1715
+INFO 2026-02-25 11:14:43 basehttp 9640 26440 "GET /swagger/?format=openapi HTTP/1.1" 200 1715
+INFO 2026-02-25 11:15:00 autoreload 9640 2676 C:\Users\ayebk\Downloads\files\api\views.py changed, reloading.
+INFO 2026-02-25 11:15:00 autoreload 9212 11292 C:\Users\ayebk\Downloads\files\api\views.py changed, reloading.
+INFO 2026-02-25 11:15:01 autoreload 10248 21484 Watching for file changes with StatReloader
+INFO 2026-02-25 11:15:01 autoreload 24356 3720 Watching for file changes with StatReloader
+INFO 2026-02-25 11:15:46 autoreload 10316 23812 Watching for file changes with StatReloader
+INFO 2026-02-25 11:16:57 autoreload 13068 24344 Watching for file changes with StatReloader
+INFO 2026-02-25 11:17:14 basehttp 13068 21012 "GET /swagger/ HTTP/1.1" 200 2164
+INFO 2026-02-25 11:17:14 basehttp 13068 21012 "GET /static/drf-yasg/style.css HTTP/1.1" 304 0
+INFO 2026-02-25 11:17:14 basehttp 13068 14552 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui.css HTTP/1.1" 304 0
+INFO 2026-02-25 11:17:14 basehttp 13068 26840 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-bundle.js HTTP/1.1" 304 0
+INFO 2026-02-25 11:17:14 basehttp 13068 26840 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-standalone-preset.js HTTP/1.1" 304 0
+INFO 2026-02-25 11:17:14 basehttp 13068 26840 "GET /static/drf-yasg/insQ.min.js HTTP/1.1" 304 0
+INFO 2026-02-25 11:17:14 basehttp 13068 26840 "GET /static/drf-yasg/immutable.min.js HTTP/1.1" 304 0
+INFO 2026-02-25 11:17:14 basehttp 13068 14552 "GET /static/drf-yasg/swagger-ui-init.js HTTP/1.1" 304 0
+INFO 2026-02-25 11:17:14 basehttp 13068 14552 "GET /swagger/?format=openapi HTTP/1.1" 200 6225
+INFO 2026-02-25 11:17:28 basehttp 13068 26488 "GET /swagger/?format=openapi HTTP/1.1" 200 6225
+INFO 2026-02-25 11:17:47 basehttp 13068 14552 "GET /swagger/ HTTP/1.1" 200 2164
+INFO 2026-02-25 11:17:47 basehttp 13068 14552 "GET /swagger/?format=openapi HTTP/1.1" 200 6225
+INFO 2026-02-26 06:23:55 autoreload 1080 28048 Watching for file changes with StatReloader
+INFO 2026-02-26 06:24:59 basehttp 1080 4924 "GET /swagger/ HTTP/1.1" 200 2164
+INFO 2026-02-26 06:25:38 basehttp 1080 28420 "GET /swagger/ HTTP/1.1" 200 2164
+INFO 2026-02-26 06:25:38 basehttp 1080 28420 "GET /static/drf-yasg/style.css HTTP/1.1" 200 1047
+INFO 2026-02-26 06:25:38 basehttp 1080 28420 "GET /static/drf-yasg/swagger-ui-init.js HTTP/1.1" 200 14964
+INFO 2026-02-26 06:25:38 basehttp 1080 14228 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui.css HTTP/1.1" 200 145206
+INFO 2026-02-26 06:25:38 basehttp 1080 2376 "GET /static/drf-yasg/insQ.min.js HTTP/1.1" 200 2093
+INFO 2026-02-26 06:25:38 basehttp 1080 15840 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-bundle.js HTTP/1.1" 200 1046583
+INFO 2026-02-26 06:25:38 basehttp 1080 25356 "GET /static/drf-yasg/immutable.min.js HTTP/1.1" 200 56904
+INFO 2026-02-26 06:25:38 basehttp 1080 30676 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-standalone-preset.js HTTP/1.1" 200 322863
+INFO 2026-02-26 06:25:38 basehttp 1080 30676 "GET /swagger/?format=openapi HTTP/1.1" 200 6225
+INFO 2026-02-26 06:25:38 basehttp 1080 30676 "GET /static/drf-yasg/swagger-ui-dist/favicon-32x32.png HTTP/1.1" 200 628
+INFO 2026-02-26 06:25:53 views 1080 30676 Batch prediction request: 1 employees
+INFO 2026-02-26 06:25:53 model_utils 1080 30676 Loading artifacts from artifacts
+INFO 2026-02-26 06:25:54 model_utils 1080 30676 Artifacts loaded successfully: xgboost v?
+INFO 2026-02-26 06:25:54 views 1080 30676 Batch completed: 1 predictions in 584.87ms, 0 unsaved
+INFO 2026-02-26 06:25:54 basehttp 1080 30676 "POST /api/predict/batch HTTP/1.1" 200 354
+INFO 2026-02-26 06:27:30 views 1080 3812 Batch prediction request: 1 employees
+INFO 2026-02-26 06:27:30 views 1080 3812 Batch completed: 1 predictions in 69.93ms, 0 unsaved
+INFO 2026-02-26 06:27:30 basehttp 1080 3812 "POST /api/predict/batch HTTP/1.1" 200 353
+INFO 2026-02-26 06:28:57 views 1080 3812 Batch prediction request: 1 employees
+INFO 2026-02-26 06:28:57 views 1080 3812 Batch completed: 1 predictions in 100.55ms, 0 unsaved
+INFO 2026-02-26 06:28:57 basehttp 1080 3812 "POST /api/predict/batch HTTP/1.1" 200 354
+INFO 2026-02-26 06:29:19 views 1080 30676 Batch prediction request: 1 employees
+INFO 2026-02-26 06:29:19 views 1080 30676 Batch completed: 1 predictions in 102.12ms, 0 unsaved
+INFO 2026-02-26 06:29:19 basehttp 1080 30676 "POST /api/predict/batch HTTP/1.1" 200 354
+INFO 2026-02-26 06:30:59 basehttp 1080 29620 "POST /api/predict/burnout HTTP/1.1" 200 77
+INFO 2026-02-26 06:32:55 basehttp 1080 4936 "POST /api/predict/burnout HTTP/1.1" 200 78
+INFO 2026-02-26 06:36:11 basehttp 1080 21564 "POST /api/predict/recovery HTTP/1.1" 200 104
+INFO 2026-02-26 11:49:49 autoreload 6820 29476 Watching for file changes with StatReloader
+INFO 2026-02-26 11:50:23 basehttp 6820 28572 "GET /swagger/ HTTP/1.1" 200 2164
+INFO 2026-02-26 11:50:23 basehttp 6820 28572 "GET /static/drf-yasg/style.css HTTP/1.1" 200 1047
+INFO 2026-02-26 11:50:23 basehttp 6820 25004 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui.css HTTP/1.1" 200 145206
+INFO 2026-02-26 11:50:23 basehttp 6820 28572 "GET /static/drf-yasg/swagger-ui-init.js HTTP/1.1" 200 14964
+INFO 2026-02-26 11:50:23 basehttp 6820 27036 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-bundle.js HTTP/1.1" 200 1046583
+INFO 2026-02-26 11:50:23 basehttp 6820 15856 "GET /static/drf-yasg/insQ.min.js HTTP/1.1" 200 2093
+INFO 2026-02-26 11:50:23 basehttp 6820 9816 "GET /static/drf-yasg/immutable.min.js HTTP/1.1" 200 56904
+INFO 2026-02-26 11:50:23 basehttp 6820 8736 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-standalone-preset.js HTTP/1.1" 200 322863
+INFO 2026-02-26 11:50:23 basehttp 6820 8736 "GET /swagger/?format=openapi HTTP/1.1" 200 6225
+INFO 2026-02-26 11:50:23 basehttp 6820 8736 "GET /static/drf-yasg/swagger-ui-dist/favicon-32x32.png HTTP/1.1" 200 628
+INFO 2026-02-26 11:50:26 basehttp 6820 17656 "GET /swagger/ HTTP/1.1" 200 2164
+INFO 2026-02-26 11:50:26 basehttp 6820 17656 "GET /static/drf-yasg/style.css HTTP/1.1" 304 0
+INFO 2026-02-26 11:50:26 basehttp 6820 17656 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-bundle.js HTTP/1.1" 304 0
+INFO 2026-02-26 11:50:26 basehttp 6820 30856 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui.css HTTP/1.1" 304 0
+INFO 2026-02-26 11:50:26 basehttp 6820 29744 "GET /static/drf-yasg/insQ.min.js HTTP/1.1" 304 0
+INFO 2026-02-26 11:50:26 basehttp 6820 28328 "GET /static/drf-yasg/immutable.min.js HTTP/1.1" 304 0
+INFO 2026-02-26 11:50:26 basehttp 6820 4816 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-standalone-preset.js HTTP/1.1" 304 0
+INFO 2026-02-26 11:50:26 basehttp 6820 7160 "GET /static/drf-yasg/swagger-ui-init.js HTTP/1.1" 304 0
+INFO 2026-02-26 11:50:26 basehttp 6820 7160 "GET /swagger/?format=openapi HTTP/1.1" 200 6225

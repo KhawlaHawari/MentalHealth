@@ -1,0 +1,41 @@
+{
+  "best_model": "Linear Regression",
+  "trained_at_utc": "2026-02-22T03:43:31.404939+00:00",
+  "source_dataset": "C:\\Users\\ayebk\\Downloads\\files\\burnout\\train.csv",
+  "generated_dataset": "C:\\Users\\ayebk\\Downloads\\files\\recovery\\recovery_dataset.csv",
+  "samples_used": 21626,
+  "target": "recovery_days",
+  "feature_columns": [
+    "Gender",
+    "Company Type",
+    "WFH Setup Available",
+    "Designation",
+    "Resource Allocation",
+    "Mental Fatigue Score",
+    "Burn Rate",
+    "tenure_days",
+    "productivity_baseline"
+  ],
+  "weak_labeling": {
+    "type": "rule_based_with_gaussian_noise",
+    "seed": 42,
+    "halved_timeline": true,
+    "formula_summary": "recovery_days increases with Burn Rate, Mental Fatigue, Resource Allocation; decreases with tenure and productivity_baseline; then multiplied by 0.5",
+    "range_clamp": [
+      2,
+      45
+    ],
+    "bucket_rules": {
+      "fast": "<=14",
+      "medium": "15-30",
+      "slow": ">30"
+    }
+  },
+  "metrics": {
+    "mae": 1.0260506963707814,
+    "rmse": 1.2895100609922672,
+    "r2": 0.9732552135100382,
+    "cv_mae_mean": 1.0236451401164701,
+    "cv_mae_std": 0.008520702116124879
+  }
+}

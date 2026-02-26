@@ -1,0 +1,24 @@
+{
+  "best_model": "XGBoost",
+  "trained_at_utc": "2026-02-21T21:34:37.229614+00:00",
+  "dataset_path": "C:\\Users\\ayebk\\Downloads\\files\\burnout\\train.csv",
+  "samples_total": 22750,
+  "samples_used": 21626,
+  "features": [
+    "Gender",
+    "Company Type",
+    "WFH Setup Available",
+    "Designation",
+    "Resource Allocation",
+    "Mental Fatigue Score",
+    "tenure_days"
+  ],
+  "target": "Burn Rate",
+  "metrics": {
+    "mae": 0.047472441145374994,
+    "rmse": 0.06043566544082821,
+    "r2": 0.9041054962167592,
+    "cv_mae_mean": 0.04757874729033211,
+    "cv_mae_std": 0.0005287394782494223
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "mental_health_predict": [
+    {
+      "age": 29,
+      "gender": "Female",
+      "employment_status": "Employed",
+      "work_environment": "Hybrid",
+      "mental_health_history": "Yes",
+      "seeks_treatment": "No",
+      "stress_level": 8,
+      "sleep_hours": 5.2,
+      "physical_activity_days": 2,
+      "depression_score": 17,
+      "anxiety_score": 14,
+      "social_support_score": 38,
+      "productivity_score": 46,
+      "external_id": "rnd_mh_001",
+      "department": "Engineering"
+    },
+    {
+      "age": 42,
+      "gender": "Male",
+      "employment_status": "Self-employed",
+      "work_environment": "Remote",
+      "mental_health_history": "No",
+      "seeks_treatment": "No",
+      "stress_level": 4,
+      "sleep_hours": 7.4,
+      "physical_activity_days": 4,
+      "depression_score": 6,
+      "anxiety_score": 5,
+      "social_support_score": 72,
+      "productivity_score": 81,
+      "external_id": "rnd_mh_002",
+      "department": "Product"
+    },
+    {
+      "age": 24,
+      "gender": "Non-binary",
+      "employment_status": "Student",
+      "work_environment": "On-site",
+      "mental_health_history": "Yes",
+      "seeks_treatment": "Yes",
+      "stress_level": 9,
+      "sleep_hours": 4.1,
+      "physical_activity_days": 1,
+      "depression_score": 22,
+      "anxiety_score": 18,
+      "social_support_score": 29,
+      "productivity_score": 34,
+      "external_id": "rnd_mh_003",
+      "department": "Academics"
+    }
+  ],
+  "burnout_predict": [
+    {
+      "gender": "Female",
+      "company_type": "Service",
+      "wfh_setup_available": "No",
+      "designation": 3,
+      "resource_allocation": 8,
+      "mental_fatigue_score": 8.6,
+      "tenure_days": 190
+    },
+    {
+      "gender": "Male",
+      "company_type": "Product",
+      "wfh_setup_available": "Yes",
+      "designation": 2,
+      "resource_allocation": 4,
+      "mental_fatigue_score": 4.2,
+      "tenure_days": 520
+    },
+    {
+      "gender": "Female",
+      "company_type": "Service",
+      "wfh_setup_available": "Yes",
+      "designation": 1,
+      "resource_allocation": 2,
+      "mental_fatigue_score": 2.8,
+      "tenure_days": 75
+    }
+  ],
+  "recovery_predict": [
+    {
+      "gender": "Female",
+      "company_type": "Service",
+      "wfh_setup_available": "No",
+      "designation": 3,
+      "resource_allocation": 8,
+      "mental_fatigue_score": 8.6,
+      "burn_rate": 0.78,
+      "tenure_days": 190,
+      "productivity_baseline": 41.5
+    },
+    {
+      "gender": "Male",
+      "company_type": "Product",
+      "wfh_setup_available": "Yes",
+      "designation": 2,
+      "resource_allocation": 4,
+      "mental_fatigue_score": 4.2,
+      "burn_rate": 0.34,
+      "tenure_days": 520,
+      "productivity_baseline": 66.4
+    },
+    {
+      "gender": "Female",
+      "company_type": "Service",
+      "wfh_setup_available": "Yes",
+      "designation": 1,
+      "resource_allocation": 2,
+      "mental_fatigue_score": 2.8,
+      "burn_rate": 0.19,
+      "tenure_days": 75
+    }
+  ]
+}
