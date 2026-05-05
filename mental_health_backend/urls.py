@@ -4,6 +4,7 @@ from rest_framework.schemas import get_schema_view
 from drf_yasg import openapi
 from drf_yasg.views import get_schema_view as get_yasg_schema_view
 from rest_framework import permissions
+from api.views import root_view
 
 
 yasg_schema_view = get_yasg_schema_view(
@@ -17,6 +18,7 @@ yasg_schema_view = get_yasg_schema_view(
 )
 
 urlpatterns = [
+    path("", root_view, name="root"),
     path("admin/", admin.site.urls),
     path("api/", include("api.urls")),
     path("api/schema/", get_schema_view(title="Mental Health API", version="1.0.0"), name="openapi-schema"),

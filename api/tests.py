@@ -1,7 +1,13 @@
 from unittest.mock import patch
 
+from django.contrib.auth import get_user_model
 from django.test import TestCase
 from rest_framework.test import APIClient
+
+from api.models import AccountProfile
+
+
+User = get_user_model()
 
 
 class ApiSmokeTests(TestCase):
@@ -44,3 +50,32 @@ class ApiSmokeTests(TestCase):
         res = self.client.post("/api/predict", self.payload, format="json")
         self.assertEqual(res.status_code, 200)
         self.assertEqual(res.json()["risk_level"], "High")
+
+
+class AuthFlowTests(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+
+    def test_register_login_and_me(self):
+        register_payload = {
+            "email": "student1@example.com",
+            "password": "StrongPass123!",
+            "role": "student",
+        }
+        register_res = self.client.post("/api/auth/register", register_payload, format="json")
+        self.assertEqual(register_res.status_code, 201)
+        self.assertIn("token", register_res.json())
+        self.assertEqual(AccountProfile.objects.count(), 1)
+
+        login_res = self.client.post(
+            "/api/auth/login",
+            {"email": "student1@example.com", "password": "StrongPass123!"},
+            format="json",
+        )
+        self.assertEqual(login_res.status_code, 200)
+        token = login_res.json()["token"]
+
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {token}")
+        me_res = self.client.get("/api/auth/me")
+        self.assertEqual(me_res.status_code, 200)
+        self.assertEqual(me_res.json()["user"]["role"], "student")

@@ -1,4 +1,13 @@
+from django.conf import settings
 from django.db import models
+
+
+ACCOUNT_ROLE_STUDENT = "student"
+ACCOUNT_ROLE_HR = "hr"
+ACCOUNT_ROLES = [
+    (ACCOUNT_ROLE_STUDENT, "Student"),
+    (ACCOUNT_ROLE_HR, "HR"),
+]
 
 
 class User(models.Model):
@@ -21,6 +30,20 @@ class User(models.Model):
 
     def __str__(self):
         return f"User({self.subject_id[:8]}..., age={self.age}, {self.gender})"
+
+
+class AccountProfile(models.Model):
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="account_profile")
+    role = models.CharField(max_length=16, choices=ACCOUNT_ROLES, default=ACCOUNT_ROLE_STUDENT, db_index=True)
+    organization_name = models.CharField(max_length=255, blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = "account_profiles"
+
+    def __str__(self):
+        return f"AccountProfile(user={self.user_id}, role={self.role})"
 
 
 class Prediction(models.Model):

@@ -1,6 +1,6 @@
 {
   "best_model": "XGBoost",
-  "trained_at_utc": "2026-02-21T21:34:37.229614+00:00",
+  "trained_at_utc": "2026-03-11T16:49:24.963209+00:00",
   "dataset_path": "C:\\Users\\ayebk\\Downloads\\files\\burnout\\train.csv",
   "samples_total": 22750,
   "samples_used": 21626,

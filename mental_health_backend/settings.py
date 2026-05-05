@@ -24,6 +24,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "corsheaders",
     "rest_framework",
+    "rest_framework.authtoken",
     "drf_yasg",
     "ml_pipeline",
     "api",
@@ -103,12 +104,19 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 CORS_ALLOWED_ORIGINS = [
     u.strip()
-    for u in os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
+    for u in os.getenv(
+        "CORS_ALLOWED_ORIGINS",
+        "http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173",
+    ).split(",")
     if u.strip()
 ]
 CORS_ALLOW_CREDENTIALS = True
 
 REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.TokenAuthentication",
+        "rest_framework.authentication.SessionAuthentication",
+    ],
     "DEFAULT_THROTTLE_CLASSES": [
         "rest_framework.throttling.AnonRateThrottle",
         "rest_framework.throttling.UserRateThrottle",
@@ -127,7 +135,7 @@ REST_FRAMEWORK = {
     ],
 }
 
-ML_ARTIFACT_DIR = Path(os.getenv("ML_ARTIFACT_DIR", BASE_DIR / "artifacts"))
+ML_ARTIFACT_DIR = Path(os.getenv("ML_ARTIFACT_DIR", BASE_DIR / "artifacts")).resolve()
 MODEL_VERSION = os.getenv("MODEL_VERSION", "1.0.0")
 # Logging Configuration
 LOGGING = {

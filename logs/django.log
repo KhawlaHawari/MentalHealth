@@ -431,3 +431,379 @@ INFO 2026-02-26 11:50:26 basehttp 6820 28328 "GET /static/drf-yasg/immutable.min
 INFO 2026-02-26 11:50:26 basehttp 6820 4816 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-standalone-preset.js HTTP/1.1" 304 0
 INFO 2026-02-26 11:50:26 basehttp 6820 7160 "GET /static/drf-yasg/swagger-ui-init.js HTTP/1.1" 304 0
 INFO 2026-02-26 11:50:26 basehttp 6820 7160 "GET /swagger/?format=openapi HTTP/1.1" 200 6225
+INFO 2026-02-26 12:17:20 autoreload 6820 29476 C:\Users\ayebk\Downloads\files\api\services.py changed, reloading.
+INFO 2026-02-26 12:17:21 autoreload 26900 26840 Watching for file changes with StatReloader
+INFO 2026-02-26 12:20:55 basehttp 26900 7336 "GET /swagger/ HTTP/1.1" 200 2164
+INFO 2026-02-26 12:20:55 basehttp 26900 7336 "GET /swagger/?format=openapi HTTP/1.1" 200 6225
+INFO 2026-02-26 12:20:55 basehttp 26900 7336 "GET /static/drf-yasg/swagger-ui-dist/favicon-32x32.png HTTP/1.1" 304 0
+INFO 2026-02-26 12:24:57 basehttp 26900 7336 "POST /api/predict/burnout HTTP/1.1" 200 78
+INFO 2026-02-26 12:25:33 basehttp 26900 7336 "POST /api/predict/burnout HTTP/1.1" 200 78
+INFO 2026-03-12 12:25:13 autoreload 15596 24148 Watching for file changes with StatReloader
+WARNING 2026-03-12 12:25:29 log 15596 25584 Not Found: /
+WARNING 2026-03-12 12:25:29 basehttp 15596 25584 "GET / HTTP/1.1" 404 2573
+WARNING 2026-03-12 12:25:30 log 15596 25584 Not Found: /favicon.ico
+WARNING 2026-03-12 12:25:30 basehttp 15596 25584 "GET /favicon.ico HTTP/1.1" 404 2624
+INFO 2026-03-12 12:25:36 basehttp 15596 25584 "GET /swagger/ HTTP/1.1" 200 2164
+INFO 2026-03-12 12:25:36 basehttp 15596 25584 "GET /static/drf-yasg/style.css HTTP/1.1" 200 1047
+INFO 2026-03-12 12:25:36 basehttp 15596 12312 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui.css HTTP/1.1" 200 145206
+INFO 2026-03-12 12:25:36 basehttp 15596 18772 "GET /static/drf-yasg/insQ.min.js HTTP/1.1" 200 2093
+INFO 2026-03-12 12:25:36 basehttp 15596 25584 "GET /static/drf-yasg/swagger-ui-init.js HTTP/1.1" 200 14964
+INFO 2026-03-12 12:25:37 basehttp 15596 14740 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-bundle.js HTTP/1.1" 200 1046583
+INFO 2026-03-12 12:25:37 basehttp 15596 20820 "GET /static/drf-yasg/immutable.min.js HTTP/1.1" 200 56904
+INFO 2026-03-12 12:25:37 basehttp 15596 26692 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-standalone-preset.js HTTP/1.1" 200 322863
+INFO 2026-03-12 12:25:37 basehttp 15596 26692 "GET /swagger/?format=openapi HTTP/1.1" 200 6225
+INFO 2026-03-12 12:25:37 basehttp 15596 20820 "GET /static/drf-yasg/swagger-ui-dist/favicon-32x32.png HTTP/1.1" 200 628
+INFO 2026-03-12 12:25:58 views 15596 20820 Prediction request: string
+INFO 2026-03-12 12:25:58 model_utils 15596 20820 Loading artifacts from artifacts
+INFO 2026-03-12 12:26:00 model_utils 15596 20820 Artifacts loaded successfully: xgboost v?
+INFO 2026-03-12 12:26:01 views 15596 20820 Prediction completed: High in 2229.07ms
+INFO 2026-03-12 12:26:01 basehttp 15596 20820 "POST /api/predict HTTP/1.1" 200 562
+INFO 2026-03-12 12:26:10 basehttp 15596 420 "GET /swagger/ HTTP/1.1" 200 2164
+INFO 2026-03-12 12:26:11 basehttp 15596 420 "GET /static/drf-yasg/style.css HTTP/1.1" 304 0
+INFO 2026-03-12 12:26:11 basehttp 15596 25820 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui.css HTTP/1.1" 304 0
+INFO 2026-03-12 12:26:11 basehttp 15596 28448 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-bundle.js HTTP/1.1" 304 0
+INFO 2026-03-12 12:26:11 basehttp 15596 28448 "GET /static/drf-yasg/swagger-ui-dist/swagger-ui-standalone-preset.js HTTP/1.1" 304 0
+INFO 2026-03-12 12:26:11 basehttp 15596 25820 "GET /static/drf-yasg/insQ.min.js HTTP/1.1" 304 0
+INFO 2026-03-12 12:26:11 basehttp 15596 28448 "GET /static/drf-yasg/immutable.min.js HTTP/1.1" 304 0
+INFO 2026-03-12 12:26:11 basehttp 15596 25820 "GET /static/drf-yasg/swagger-ui-init.js HTTP/1.1" 304 0
+INFO 2026-03-12 12:26:11 basehttp 15596 25820 "GET /swagger/?format=openapi HTTP/1.1" 200 6225
+INFO 2026-03-12 12:32:53 basehttp 15596 5136 "POST /api/predict/burnout HTTP/1.1" 200 77
+INFO 2026-04-04 15:34:13 autoreload 21116 9560 Watching for file changes with StatReloader
+ERROR 2026-04-04 15:46:42 model_utils 21116 26532 Trained model missing: artifacts\best_model.joblib
+INFO 2026-04-04 15:46:42 basehttp 21116 26532 "GET /api/health HTTP/1.1" 200 93
+WARNING 2026-04-04 15:53:10 log 21116 14924 Not Found: /
+WARNING 2026-04-04 15:53:10 basehttp 21116 14924 "GET / HTTP/1.1" 404 2573
+WARNING 2026-04-04 15:53:10 log 21116 14924 Not Found: /favicon.ico
+WARNING 2026-04-04 15:53:10 basehttp 21116 14924 "GET /favicon.ico HTTP/1.1" 404 2624
+WARNING 2026-04-04 15:53:23 log 21116 9992 Not Found: /
+WARNING 2026-04-04 15:53:23 basehttp 21116 9992 "GET / HTTP/1.1" 404 2573
+WARNING 2026-04-04 15:53:23 log 21116 9992 Not Found: /favicon.ico
+WARNING 2026-04-04 15:53:23 basehttp 21116 9992 "GET /favicon.ico HTTP/1.1" 404 2624
+INFO 2026-04-07 12:48:41 autoreload 24884 7744 Watching for file changes with StatReloader
+WARNING 2026-04-07 12:49:52 log 24884 22100 Not Found: /
+WARNING 2026-04-07 12:49:52 basehttp 24884 22100 "GET / HTTP/1.1" 404 2573
+WARNING 2026-04-07 12:49:52 log 24884 22100 Not Found: /favicon.ico
+WARNING 2026-04-07 12:49:52 basehttp 24884 22100 "GET /favicon.ico HTTP/1.1" 404 2624
+INFO 2026-04-07 12:51:47 autoreload 8568 9248 Watching for file changes with StatReloader
+WARNING 2026-04-07 12:52:16 log 24884 22100 Not Found: /
+WARNING 2026-04-07 12:52:16 basehttp 24884 22100 "GET / HTTP/1.1" 404 2573
+WARNING 2026-04-07 12:52:24 log 24884 22100 Not Found: /docs
+WARNING 2026-04-07 12:52:24 basehttp 24884 22100 "GET /docs HTTP/1.1" 404 2603
+WARNING 2026-04-07 12:52:27 log 24884 22100 Not Found: /doc
+WARNING 2026-04-07 12:52:27 basehttp 24884 22100 "GET /doc HTTP/1.1" 404 2600
+WARNING 2026-04-07 12:52:36 log 24884 22100 Not Found: /doc
+WARNING 2026-04-07 12:52:36 basehttp 24884 22100 "GET /doc HTTP/1.1" 404 2600
+WARNING 2026-04-07 12:52:41 log 24884 22100 Not Found: /doc
+WARNING 2026-04-07 12:52:41 basehttp 24884 22100 "GET /doc HTTP/1.1" 404 2600
+ERROR 2026-04-07 12:53:26 model_utils 24884 23520 Trained model missing: artifacts\best_model.joblib
+INFO 2026-04-07 12:53:26 basehttp 24884 23520 "GET /api/health HTTP/1.1" 200 93
+INFO 2026-04-07 12:54:10 basehttp 24884 15200 "OPTIONS /api/predict HTTP/1.1" 200 0
+WARNING 2026-04-07 12:55:28 log 24884 20124 Bad Request: /api/predict
+WARNING 2026-04-07 12:55:28 basehttp 24884 20124 "POST /api/predict HTTP/1.1" 400 205
+INFO 2026-04-07 12:55:58 views 24884 20124 Prediction request: anonymous
+ERROR 2026-04-07 12:55:58 model_utils 24884 20124 Trained model missing: artifacts\best_model.joblib
+ERROR 2026-04-07 12:55:58 views 24884 20124 Model not found: Trained model missing: artifacts\best_model.joblib
+ERROR 2026-04-07 12:55:58 log 24884 20124 Service Unavailable: /api/predict
+ERROR 2026-04-07 12:55:58 basehttp 24884 20124 "POST /api/predict HTTP/1.1" 503 64
+INFO 2026-04-07 12:57:53 autoreload 15900 15344 Watching for file changes with StatReloader
+INFO 2026-04-07 12:58:36 views 24884 22692 Prediction request: anonymous
+ERROR 2026-04-07 12:58:36 model_utils 24884 22692 Trained model missing: artifacts\best_model.joblib
+ERROR 2026-04-07 12:58:36 views 24884 22692 Model not found: Trained model missing: artifacts\best_model.joblib
+ERROR 2026-04-07 12:58:36 log 24884 22692 Service Unavailable: /api/predict
+ERROR 2026-04-07 12:58:36 basehttp 24884 22692 "POST /api/predict HTTP/1.1" 503 64
+INFO 2026-04-07 12:58:47 autoreload 24884 7744 C:\Users\ayebk\OneDrive\Desktop\hezou\files\mental_health_backend\settings.py changed, reloading.
+INFO 2026-04-07 12:58:47 autoreload 15900 15344 C:\Users\ayebk\OneDrive\Desktop\hezou\files\mental_health_backend\settings.py changed, reloading.
+INFO 2026-04-07 12:58:48 autoreload 10568 10300 Watching for file changes with StatReloader
+INFO 2026-04-07 12:58:48 autoreload 7124 16860 Watching for file changes with StatReloader
+INFO 2026-04-07 12:59:02 autoreload 14236 25132 Watching for file changes with StatReloader
+INFO 2026-04-07 13:07:18 basehttp 10568 9000 "OPTIONS /api/predict HTTP/1.1" 200 0
+INFO 2026-04-07 13:08:19 autoreload 11036 16912 Watching for file changes with StatReloader
+INFO 2026-04-07 13:10:59 autoreload 28844 20288 Watching for file changes with StatReloader
+INFO 2026-04-07 13:14:53 autoreload 25184 12712 Watching for file changes with StatReloader
+INFO 2026-04-07 13:15:48 model_utils 25184 24460 Loading artifacts from C:\Users\ayebk\OneDrive\Desktop\hezou\files\artifacts
+INFO 2026-04-07 13:15:49 model_utils 25184 24460 Artifacts loaded successfully: xgboost v?
+INFO 2026-04-07 13:15:49 basehttp 25184 24460 "GET /api/health HTTP/1.1" 200 91
+WARNING 2026-04-07 13:15:58 log 25184 24460 Bad Request: /api/predict
+WARNING 2026-04-07 13:15:58 basehttp 25184 24460 "POST /api/predict HTTP/1.1" 400 138
+INFO 2026-04-07 13:16:40 views 25184 24460 Prediction request: anonymous
+INFO 2026-04-07 13:16:40 views 25184 24460 Prediction completed: Medium in 81.93ms
+INFO 2026-04-07 13:16:40 basehttp 25184 24460 "POST /api/predict HTTP/1.1" 200 295
+INFO 2026-04-07 13:19:29 basehttp 25184 14204 "GET /api/health HTTP/1.1" 200 91
+INFO 2026-04-07 13:20:01 views 25184 21532 Prediction request: 
+INFO 2026-04-07 13:20:01 views 25184 21532 Prediction completed: Medium in 105.03ms
+INFO 2026-04-07 13:20:01 basehttp 25184 21532 "POST /api/predict HTTP/1.1" 200 298
+INFO 2026-04-07 13:20:23 views 25184 8992 Prediction request: 
+INFO 2026-04-07 13:20:23 views 25184 8992 Prediction completed: High in 98.02ms
+INFO 2026-04-07 13:20:23 basehttp 25184 8992 "POST /api/predict HTTP/1.1" 200 438
+INFO 2026-04-07 13:21:31 views 25184 12904 Prediction request: 
+INFO 2026-04-07 13:21:31 views 25184 12904 Prediction completed: High in 98.81ms
+INFO 2026-04-07 13:21:31 basehttp 25184 12904 "POST /api/predict HTTP/1.1" 200 789
+INFO 2026-04-07 13:21:47 views 25184 12068 Prediction request: 
+INFO 2026-04-07 13:21:48 views 25184 12068 Prediction completed: Medium in 85.65ms
+INFO 2026-04-07 13:21:48 basehttp 25184 12068 "POST /api/predict HTTP/1.1" 200 296
+INFO 2026-04-07 13:21:57 views 25184 7052 Prediction request: 
+INFO 2026-04-07 13:21:57 views 25184 7052 Prediction completed: Medium in 59.31ms
+INFO 2026-04-07 13:21:57 basehttp 25184 7052 "POST /api/predict HTTP/1.1" 200 293
+INFO 2026-04-07 13:22:05 views 25184 22044 Prediction request: 
+INFO 2026-04-07 13:22:05 views 25184 22044 Prediction completed: Medium in 84.85ms
+INFO 2026-04-07 13:22:05 basehttp 25184 22044 "POST /api/predict HTTP/1.1" 200 545
+INFO 2026-04-07 13:22:13 views 25184 14644 Prediction request: 
+INFO 2026-04-07 13:22:13 views 25184 14644 Prediction completed: High in 59.53ms
+INFO 2026-04-07 13:22:13 basehttp 25184 14644 "POST /api/predict HTTP/1.1" 200 798
+INFO 2026-04-08 18:20:35 autoreload 9740 23032 Watching for file changes with StatReloader
+WARNING 2026-04-08 18:20:44 log 9740 4300 Not Found: /
+WARNING 2026-04-08 18:20:44 basehttp 9740 4300 "GET / HTTP/1.1" 404 2573
+WARNING 2026-04-08 18:20:44 log 9740 4300 Not Found: /favicon.ico
+WARNING 2026-04-08 18:20:44 basehttp 9740 4300 "GET /favicon.ico HTTP/1.1" 404 2624
+INFO 2026-04-08 18:21:25 model_utils 9740 23648 Loading artifacts from C:\Users\ayebk\OneDrive\Desktop\hezou\files\artifacts
+INFO 2026-04-08 18:21:26 model_utils 9740 23648 Artifacts loaded successfully: xgboost v?
+INFO 2026-04-08 18:21:26 basehttp 9740 23648 "GET /api/health HTTP/1.1" 200 91
+INFO 2026-04-08 18:21:51 views 9740 27516 Prediction request: 
+INFO 2026-04-08 18:21:51 views 9740 27516 Prediction completed: Medium in 105.32ms
+INFO 2026-04-08 18:21:51 basehttp 9740 27516 "POST /api/predict HTTP/1.1" 200 298
+INFO 2026-04-08 18:22:01 views 9740 29624 Prediction request: 
+INFO 2026-04-08 18:22:01 views 9740 29624 Prediction completed: High in 106.02ms
+INFO 2026-04-08 18:22:01 basehttp 9740 29624 "POST /api/predict HTTP/1.1" 200 790
+INFO 2026-04-08 18:22:04 views 9740 25084 Prediction request: 
+INFO 2026-04-08 18:22:04 views 9740 25084 Prediction completed: High in 114.50ms
+INFO 2026-04-08 18:22:04 basehttp 9740 25084 "POST /api/predict HTTP/1.1" 200 673
+INFO 2026-04-08 18:22:06 views 9740 7148 Prediction request: 
+INFO 2026-04-08 18:22:06 views 9740 7148 Prediction completed: High in 96.26ms
+INFO 2026-04-08 18:22:06 basehttp 9740 7148 "POST /api/predict HTTP/1.1" 200 673
+INFO 2026-04-08 18:22:12 views 9740 22440 Prediction request: 
+INFO 2026-04-08 18:22:12 views 9740 22440 Prediction completed: Medium in 56.89ms
+INFO 2026-04-08 18:22:12 basehttp 9740 22440 "POST /api/predict HTTP/1.1" 200 296
+INFO 2026-04-08 18:22:21 basehttp 9740 19696 "GET /api/export/predictions HTTP/1.1" 200 9957
+INFO 2026-04-12 18:07:26 autoreload 12492 23320 Watching for file changes with StatReloader
+WARNING 2026-04-12 18:08:27 log 12492 8400 Not Found: /
+WARNING 2026-04-12 18:08:27 basehttp 12492 8400 "GET / HTTP/1.1" 404 2573
+WARNING 2026-04-12 18:08:27 log 12492 7376 Not Found: /favicon.ico
+WARNING 2026-04-12 18:08:27 basehttp 12492 7376 "GET /favicon.ico HTTP/1.1" 404 2624
+INFO 2026-04-12 18:25:00 autoreload 13640 11716 Watching for file changes with StatReloader
+WARNING 2026-04-12 18:28:55 log 12492 9520 Not Found: /
+WARNING 2026-04-12 18:28:55 basehttp 12492 9520 "GET / HTTP/1.1" 404 2573
+WARNING 2026-04-12 18:35:18 log 12492 1792 Not Found: /
+WARNING 2026-04-12 18:35:18 basehttp 12492 1792 "GET / HTTP/1.1" 404 2573
+INFO 2026-04-12 18:35:50 autoreload 13640 11716 C:\Users\ayebk\OneDrive\Desktop\hezou\files\api\views.py changed, reloading.
+INFO 2026-04-12 18:35:50 autoreload 12492 23320 C:\Users\ayebk\OneDrive\Desktop\hezou\files\api\views.py changed, reloading.
+INFO 2026-04-12 18:35:51 autoreload 18264 24800 Watching for file changes with StatReloader
+INFO 2026-04-12 18:35:51 autoreload 19936 19844 Watching for file changes with StatReloader
+WARNING 2026-04-12 18:36:23 log 18264 7132 Not Found: /
+WARNING 2026-04-12 18:36:23 basehttp 18264 7132 "GET / HTTP/1.1" 404 2573
+INFO 2026-04-12 18:37:03 autoreload 15172 11784 Watching for file changes with StatReloader
+WARNING 2026-04-12 18:37:47 log 18264 18960 Not Found: /
+WARNING 2026-04-12 18:37:47 basehttp 18264 18960 "GET / HTTP/1.1" 404 2573
+INFO 2026-04-12 18:39:52 autoreload 20248 24604 Watching for file changes with StatReloader
+WARNING 2026-04-12 18:41:25 log 18264 20856 Not Found: /
+WARNING 2026-04-12 18:41:25 basehttp 18264 20856 "GET / HTTP/1.1" 404 2573
+INFO 2026-04-12 18:42:27 autoreload 17856 20268 Watching for file changes with StatReloader
+WARNING 2026-04-12 18:43:05 log 18264 20856 Not Found: /
+WARNING 2026-04-12 18:43:05 basehttp 18264 20856 "GET / HTTP/1.1" 404 2573
+INFO 2026-04-12 18:49:10 autoreload 19112 13956 Watching for file changes with StatReloader
+INFO 2026-04-12 18:49:45 basehttp 17856 11900 "GET / HTTP/1.1" 200 1296
+INFO 2026-04-12 18:49:56 basehttp 17856 11900 "GET / HTTP/1.1" 200 1296
+INFO 2026-04-12 18:51:50 views 17856 14988 Prediction request: 
+INFO 2026-04-12 18:51:50 model_utils 17856 14988 Loading artifacts from C:\Users\ayebk\OneDrive\Desktop\hezou\files\artifacts
+INFO 2026-04-12 18:51:51 model_utils 17856 14988 Artifacts loaded successfully: xgboost v?
+INFO 2026-04-12 18:51:51 views 17856 14988 Prediction completed: High in 1087.72ms
+INFO 2026-04-12 18:51:51 basehttp 17856 14988 "POST /api/predict HTTP/1.1" 200 667
+INFO 2026-04-12 18:57:47 basehttp 17856 10140 "POST /api/predict/recovery HTTP/1.1" 200 104
+INFO 2026-04-18 06:24:32 autoreload 10316 5888 Watching for file changes with StatReloader
+WARNING 2026-04-18 06:24:48 log 10316 8404 Not Found: /favicon.ico
+WARNING 2026-04-18 06:24:48 basehttp 10316 8404 "GET /favicon.ico HTTP/1.1" 404 2737
+INFO 2026-04-18 06:25:02 model_utils 10316 1288 Loading artifacts from C:\Users\ayebk\OneDrive\Desktop\hezou\files\artifacts
+INFO 2026-04-18 06:25:10 model_utils 10316 1288 Artifacts loaded successfully: xgboost v?
+INFO 2026-04-18 06:25:10 basehttp 10316 1288 "GET /api/health HTTP/1.1" 200 91
+INFO 2026-04-18 09:09:11 basehttp 10316 18560 "POST /api/predict/burnout HTTP/1.1" 200 79
+INFO 2026-04-18 09:09:26 basehttp 10316 6188 "POST /api/predict/recovery HTTP/1.1" 200 104
+INFO 2026-04-18 09:12:27 basehttp 10316 14324 "POST /api/predict/recovery HTTP/1.1" 200 103
+INFO 2026-04-18 09:12:41 views 10316 27828 Prediction request: 
+INFO 2026-04-18 09:12:41 views 10316 27828 Prediction completed: Medium in 85.98ms
+INFO 2026-04-18 09:12:41 basehttp 10316 27828 "POST /api/predict HTTP/1.1" 200 173
+INFO 2026-04-19 20:16:21 autoreload 28048 19732 Watching for file changes with StatReloader
+INFO 2026-04-19 20:17:37 basehttp 28048 9792 "POST /api/chat HTTP/1.1" 200 198
+INFO 2026-04-19 20:52:32 autoreload 28048 19732 C:\Users\ayebk\OneDrive\Desktop\hezou\files\api\views.py changed, reloading.
+INFO 2026-04-19 20:52:35 autoreload 17936 7080 Watching for file changes with StatReloader
+INFO 2026-04-19 20:53:24 basehttp 17936 26308 "POST /api/chat HTTP/1.1" 200 227
+INFO 2026-04-19 20:53:37 autoreload 17936 7080 C:\Users\ayebk\OneDrive\Desktop\hezou\files\api\views.py changed, reloading.
+INFO 2026-04-19 20:53:41 autoreload 16284 9984 Watching for file changes with StatReloader
+INFO 2026-04-19 22:15:58 basehttp 16284 18720 "POST /api/chat HTTP/1.1" 200 585
+INFO 2026-04-19 22:17:21 autoreload 16284 9984 C:\Users\ayebk\OneDrive\Desktop\hezou\files\api\views.py changed, reloading.
+INFO 2026-04-19 22:17:23 autoreload 19372 20956 Watching for file changes with StatReloader
+INFO 2026-04-19 22:17:34 autoreload 19372 20956 C:\Users\ayebk\OneDrive\Desktop\hezou\files\api\views.py changed, reloading.
+INFO 2026-04-19 22:17:35 autoreload 4716 15580 Watching for file changes with StatReloader
+INFO 2026-04-19 22:19:19 basehttp 4716 21948 "POST /api/chat HTTP/1.1" 200 366
+INFO 2026-04-19 22:19:23 basehttp 4716 21948 "POST /api/chat HTTP/1.1" 200 486
+INFO 2026-04-20 09:16:48 autoreload 19896 20580 Watching for file changes with StatReloader
+INFO 2026-04-20 09:17:47 basehttp 19896 21920 "POST /api/chat HTTP/1.1" 200 364
+INFO 2026-04-20 09:18:00 basehttp 19896 9556 "POST /api/chat HTTP/1.1" 200 364
+INFO 2026-04-20 09:19:16 basehttp 19896 12024 "GET / HTTP/1.1" 200 1296
+WARNING 2026-04-20 09:19:16 log 19896 12024 Not Found: /favicon.ico
+WARNING 2026-04-20 09:19:16 basehttp 19896 12024 "GET /favicon.ico HTTP/1.1" 404 2737
+INFO 2026-04-20 09:19:47 basehttp 19896 20036 "POST /api/chat HTTP/1.1" 200 364
+INFO 2026-04-20 09:20:21 basehttp 19896 10472 "POST /api/chat HTTP/1.1" 200 364
+INFO 2026-04-20 09:24:12 autoreload 19896 20580 C:\Users\ayebk\OneDrive\Desktop\hezou\files\api\views.py changed, reloading.
+INFO 2026-04-20 09:24:14 autoreload 15076 12548 Watching for file changes with StatReloader
+INFO 2026-04-20 09:24:32 autoreload 15076 12548 C:\Users\ayebk\OneDrive\Desktop\hezou\files\api\views.py changed, reloading.
+INFO 2026-04-20 09:24:34 autoreload 8564 11128 Watching for file changes with StatReloader
+INFO 2026-04-20 09:24:41 autoreload 8564 11128 C:\Users\ayebk\OneDrive\Desktop\hezou\files\api\views.py changed, reloading.
+INFO 2026-04-20 09:24:43 autoreload 28500 2736 Watching for file changes with StatReloader
+WARNING 2026-04-20 09:30:11 views 28500 19712 transformers/torch not installed for local model
+INFO 2026-04-20 09:30:11 basehttp 28500 19712 "POST /api/chat HTTP/1.1" 200 391
+INFO 2026-04-20 09:30:53 autoreload 28500 2736 C:\Users\ayebk\OneDrive\Desktop\hezou\files\api\views.py changed, reloading.
+INFO 2026-04-20 09:30:55 autoreload 21972 9764 Watching for file changes with StatReloader
+WARNING 2026-04-20 09:31:24 views 21972 3992 transformers/torch not installed for local model
+INFO 2026-04-20 09:31:24 basehttp 21972 3992 "POST /api/chat HTTP/1.1" 200 513
+WARNING 2026-04-20 09:32:16 views 21972 3992 transformers/torch not installed for local model
+INFO 2026-04-20 09:32:16 basehttp 21972 3992 "POST /api/chat HTTP/1.1" 200 391
+WARNING 2026-04-20 09:33:41 views 21972 28604 transformers/torch not installed for local model
+INFO 2026-04-20 09:33:41 basehttp 21972 28604 "POST /api/chat HTTP/1.1" 200 391
+WARNING 2026-04-20 09:33:54 views 21972 29272 transformers/torch not installed for local model
+INFO 2026-04-20 09:33:54 basehttp 21972 29272 "POST /api/chat HTTP/1.1" 200 513
+WARNING 2026-04-20 09:35:03 views 21972 20640 transformers/torch not installed for local model
+INFO 2026-04-20 09:35:03 basehttp 21972 20640 "POST /api/chat HTTP/1.1" 200 391
+WARNING 2026-04-20 09:36:01 views 21972 5348 transformers/torch not installed for local model
+INFO 2026-04-20 09:36:01 basehttp 21972 5348 "POST /api/chat HTTP/1.1" 200 391
+INFO 2026-04-20 09:37:36 autoreload 21972 9764 C:\Users\ayebk\OneDrive\Desktop\hezou\files\api\views.py changed, reloading.
+INFO 2026-04-20 09:37:38 autoreload 26652 1816 Watching for file changes with StatReloader
+WARNING 2026-04-20 09:38:27 views 26652 28228 transformers/torch not installed for local model
+INFO 2026-04-20 09:38:27 basehttp 26652 28228 "POST /api/chat HTTP/1.1" 200 220
+WARNING 2026-04-20 09:38:28 views 26652 28228 transformers/torch not installed for local model
+INFO 2026-04-20 09:38:28 basehttp 26652 28228 "POST /api/chat HTTP/1.1" 200 513
+WARNING 2026-04-20 09:38:28 views 26652 28228 transformers/torch not installed for local model
+INFO 2026-04-20 09:38:28 basehttp 26652 28228 "POST /api/chat HTTP/1.1" 200 406
+WARNING 2026-04-20 09:38:28 views 26652 28228 transformers/torch not installed for local model
+INFO 2026-04-20 09:38:28 basehttp 26652 28228 "POST /api/chat HTTP/1.1" 200 433
+INFO 2026-04-20 09:40:23 autoreload 26652 1816 C:\Users\ayebk\OneDrive\Desktop\hezou\files\api\views.py changed, reloading.
+INFO 2026-04-20 09:40:25 autoreload 26448 10740 Watching for file changes with StatReloader
+INFO 2026-04-20 09:42:25 autoreload 26448 10740 C:\Users\ayebk\OneDrive\Desktop\hezou\files\api\views.py changed, reloading.
+INFO 2026-04-20 09:42:26 autoreload 12444 25688 Watching for file changes with StatReloader
+WARNING 2026-04-20 09:46:49 views 12444 12888 transformers/torch not installed for local model
+INFO 2026-04-20 09:46:49 basehttp 12444 12888 "POST /api/chat HTTP/1.1" 200 230
+INFO 2026-04-20 09:48:15 autoreload 20112 23604 Watching for file changes with StatReloader
+WARNING 2026-04-20 09:48:49 views 20112 20288 Gemini chat failed: HTTP Error 404: Not Found
+WARNING 2026-04-20 09:48:50 views 20112 20288 Gemini chat failed: HTTP Error 404: Not Found
+WARNING 2026-04-20 09:48:50 views 20112 20288 transformers/torch not installed for local model
+INFO 2026-04-20 09:48:50 basehttp 20112 20288 "POST /api/chat HTTP/1.1" 200 230
+INFO 2026-04-20 09:49:30 autoreload 20112 23604 C:\Users\ayebk\OneDrive\Desktop\hezou\files\api\views.py changed, reloading.
+INFO 2026-04-20 09:49:31 autoreload 24632 24552 Watching for file changes with StatReloader
+INFO 2026-04-20 09:50:35 autoreload 3752 17904 Watching for file changes with StatReloader
+WARNING 2026-04-20 09:51:02 views 3752 3192 Gemini chat failed (429): {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota ex
+WARNING 2026-04-20 09:51:02 views 3752 3192 Gemini chat failed (429): {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota ex
+WARNING 2026-04-20 09:51:02 views 3752 3192 transformers/torch not installed for local model
+INFO 2026-04-20 09:51:02 basehttp 3752 3192 "POST /api/chat HTTP/1.1" 200 230
+INFO 2026-04-20 10:00:12 autoreload 3752 17904 C:\Users\ayebk\OneDrive\Desktop\hezou\files\api\views.py changed, reloading.
+INFO 2026-04-20 10:00:14 autoreload 27164 28676 Watching for file changes with StatReloader
+INFO 2026-04-20 10:07:11 autoreload 26056 27560 Watching for file changes with StatReloader
+WARNING 2026-04-20 10:07:36 views 26056 17992 HuggingFace chat failed (400): {"error":"Model not supported by provider hf-inference"}
+WARNING 2026-04-20 10:07:37 views 26056 17992 Gemini chat failed (429): {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota ex
+WARNING 2026-04-20 10:07:37 views 26056 17992 HuggingFace chat failed (400): {"error":"Model not supported by provider hf-inference"}
+WARNING 2026-04-20 10:07:37 views 26056 17992 transformers/torch not installed for local model
+INFO 2026-04-20 10:07:37 basehttp 26056 17992 "POST /api/chat HTTP/1.1" 200 230
+INFO 2026-04-20 10:08:38 autoreload 26056 27560 C:\Users\ayebk\OneDrive\Desktop\hezou\files\api\views.py changed, reloading.
+INFO 2026-04-20 10:08:40 autoreload 1800 21532 Watching for file changes with StatReloader
+INFO 2026-04-20 10:09:42 autoreload 9716 11036 Watching for file changes with StatReloader
+WARNING 2026-04-20 10:10:13 views 9716 11024 HuggingFace chat failed (403): <!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!
+WARNING 2026-04-20 10:10:13 views 9716 11024 Gemini chat failed (429): {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota ex
+WARNING 2026-04-20 10:10:13 views 9716 11024 HuggingFace chat failed (403): <!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!
+WARNING 2026-04-20 10:10:13 views 9716 11024 transformers/torch not installed for local model
+INFO 2026-04-20 10:10:13 basehttp 9716 11024 "POST /api/chat HTTP/1.1" 200 652
+INFO 2026-04-20 10:10:37 autoreload 9716 11036 C:\Users\ayebk\OneDrive\Desktop\hezou\files\api\views.py changed, reloading.
+INFO 2026-04-20 10:10:40 autoreload 8356 10252 Watching for file changes with StatReloader
+INFO 2026-04-20 10:11:22 basehttp 8356 27652 "POST /api/chat HTTP/1.1" 200 342
+INFO 2026-04-20 10:11:40 basehttp 8356 27652 "POST /api/chat HTTP/1.1" 200 758
+INFO 2026-04-20 10:15:21 autoreload 8356 10252 C:\Users\ayebk\OneDrive\Desktop\hezou\files\api\views.py changed, reloading.
+INFO 2026-04-20 10:15:24 autoreload 17060 17460 Watching for file changes with StatReloader
+INFO 2026-04-20 11:25:05 autoreload 10516 7124 Watching for file changes with StatReloader
+INFO 2026-04-20 11:25:43 basehttp 10516 22536 "POST /api/chat HTTP/1.1" 200 244
+INFO 2026-04-20 11:26:31 basehttp 10516 1752 "POST /api/chat HTTP/1.1" 200 255
+INFO 2026-04-20 11:27:08 basehttp 10516 14824 "POST /api/chat HTTP/1.1" 200 627
+INFO 2026-04-25 08:20:05 autoreload 11376 1924 Watching for file changes with StatReloader
+INFO 2026-04-25 08:21:29 model_utils 11376 26188 Loading artifacts from C:\Users\ayebk\OneDrive\Desktop\hezou\files\artifacts
+INFO 2026-04-25 08:21:30 model_utils 11376 26188 Artifacts loaded successfully: xgboost v?
+INFO 2026-04-25 08:21:30 basehttp 11376 26188 "GET /api/health HTTP/1.1" 200 91
+INFO 2026-04-25 08:22:04 views 11376 22816 Prediction request: 
+INFO 2026-04-25 08:22:04 views 11376 22816 Prediction completed: Medium in 90.49ms
+INFO 2026-04-25 08:22:04 basehttp 11376 22816 "POST /api/predict HTTP/1.1" 200 297
+INFO 2026-04-25 09:32:43 basehttp 11376 26356 "POST /api/chat HTTP/1.1" 200 161
+INFO 2026-04-25 09:32:55 basehttp 11376 25632 "POST /api/chat HTTP/1.1" 200 719
+INFO 2026-05-01 11:29:34 model_utils 9556 13672 Loading artifacts from C:\Users\ayebk\OneDrive\Desktop\hezou\files\artifacts
+INFO 2026-05-01 11:29:35 model_utils 9556 13672 Artifacts loaded successfully: xgboost v?
+INFO 2026-05-01 11:29:35 views 9556 13672 Prediction request: anonymous
+INFO 2026-05-01 11:29:35 views 9556 13672 Prediction completed: High in 1.37ms
+INFO 2026-05-01 11:34:40 autoreload 20032 25048 Watching for file changes with StatReloader
+INFO 2026-05-01 11:35:17 model_utils 20032 24016 Loading artifacts from C:\Users\ayebk\OneDrive\Desktop\hezou\files\artifacts
+INFO 2026-05-01 11:35:18 model_utils 20032 24016 Artifacts loaded successfully: xgboost v?
+INFO 2026-05-01 11:35:18 basehttp 20032 24016 "GET /api/health HTTP/1.1" 200 91
+WARNING 2026-05-01 11:35:18 log 20032 24016 Not Found: /favicon.ico
+WARNING 2026-05-01 11:35:18 basehttp 20032 24016 "GET /favicon.ico HTTP/1.1" 404 2737
+INFO 2026-05-01 11:36:48 basehttp 20032 23104 "POST /api/auth/login HTTP/1.1" 200 159
+INFO 2026-05-01 11:37:13 basehttp 20032 22012 "POST /api/auth/login HTTP/1.1" 200 157
+INFO 2026-05-01 11:38:18 basehttp 20032 24820 "GET /api/auth/me HTTP/1.1" 200 106
+INFO 2026-05-01 11:38:18 basehttp 20032 2484 "GET /api/auth/me HTTP/1.1" 200 106
+INFO 2026-05-01 17:40:36 autoreload 20660 14052 Watching for file changes with StatReloader
+INFO 2026-05-01 17:40:55 basehttp 20660 2748 "GET /api/auth/me HTTP/1.1" 200 106
+INFO 2026-05-01 17:40:55 basehttp 20660 18052 "GET /api/auth/me HTTP/1.1" 200 106
+INFO 2026-05-01 17:41:02 basehttp 20660 25008 "GET /api/auth/me HTTP/1.1" 200 106
+INFO 2026-05-01 17:41:02 basehttp 20660 12484 "GET /api/auth/me HTTP/1.1" 200 106
+WARNING 2026-05-01 17:42:31 log 20660 23136 Bad Request: /api/auth/login
+WARNING 2026-05-01 17:42:31 basehttp 20660 23136 "POST /api/auth/login HTTP/1.1" 400 39
+WARNING 2026-05-01 17:42:37 log 20660 12968 Bad Request: /api/auth/login
+WARNING 2026-05-01 17:42:37 basehttp 20660 12968 "POST /api/auth/login HTTP/1.1" 400 39
+INFO 2026-05-01 17:47:12 basehttp 20660 10588 "POST /api/auth/login HTTP/1.1" 200 149
+INFO 2026-05-01 17:47:28 basehttp 20660 13356 "POST /api/auth/logout HTTP/1.1" 200 24
+INFO 2026-05-01 17:47:38 basehttp 20660 8244 "POST /api/auth/login HTTP/1.1" 200 149
+INFO 2026-05-01 17:47:45 basehttp 20660 12240 "POST /api/auth/logout HTTP/1.1" 200 24
+INFO 2026-05-01 17:47:45 basehttp 20660 14648 "POST /api/auth/login HTTP/1.1" 200 147
+INFO 2026-05-01 17:48:13 basehttp 20660 20516 "POST /api/auth/login HTTP/1.1" 200 147
+WARNING 2026-05-01 17:54:53 log 20660 24220 Bad Request: /api/auth/register
+WARNING 2026-05-01 17:54:53 basehttp 20660 24220 "POST /api/auth/register HTTP/1.1" 400 61
+INFO 2026-05-01 17:55:05 basehttp 20660 14576 "POST /api/auth/register HTTP/1.1" 201 152
+INFO 2026-05-01 17:57:05 basehttp 20660 17324 "POST /api/auth/logout HTTP/1.1" 200 24
+INFO 2026-05-01 17:57:38 basehttp 20660 8404 "GET /api/auth/me HTTP/1.1" 200 96
+INFO 2026-05-01 17:57:38 basehttp 20660 13736 "GET /api/auth/me HTTP/1.1" 200 96
+INFO 2026-05-01 17:57:43 basehttp 20660 10896 "GET /api/auth/me HTTP/1.1" 200 96
+INFO 2026-05-01 17:57:43 basehttp 20660 20220 "GET /api/auth/me HTTP/1.1" 200 96
+INFO 2026-05-01 17:57:48 basehttp 20660 12948 "GET /api/auth/me HTTP/1.1" 200 96
+INFO 2026-05-01 17:57:48 basehttp 20660 16296 "GET /api/auth/me HTTP/1.1" 200 96
+INFO 2026-05-01 18:04:58 basehttp 20660 3396 "GET /api/auth/me HTTP/1.1" 200 96
+INFO 2026-05-01 18:04:58 basehttp 20660 7272 "GET /api/auth/me HTTP/1.1" 200 96
+INFO 2026-05-02 06:34:24 autoreload 20660 14052 C:\Users\ayebk\OneDrive\Desktop\hezou\files\api\models.py changed, reloading.
+INFO 2026-05-02 06:34:27 autoreload 6716 28876 Watching for file changes with StatReloader
+INFO 2026-05-05 10:50:35 autoreload 22596 19916 Watching for file changes with StatReloader
+INFO 2026-05-05 10:52:55 basehttp 22596 28324 "GET / HTTP/1.1" 200 1296
+INFO 2026-05-05 11:31:55 autoreload 1724 6104 Watching for file changes with StatReloader
+INFO 2026-05-05 11:33:54 basehttp 1724 11492 "GET / HTTP/1.1" 200 1296
+INFO 2026-05-05 11:51:01 basehttp 1724 15176 "POST /api/auth/login HTTP/1.1" 200 152
+INFO 2026-05-05 11:51:05 basehttp 1724 1824 "POST /api/auth/logout HTTP/1.1" 200 24
+INFO 2026-05-05 11:51:31 basehttp 1724 22600 "POST /api/auth/register HTTP/1.1" 201 150
+INFO 2026-05-05 12:24:48 basehttp 1724 2716 "GET /api/auth/me HTTP/1.1" 200 99
+INFO 2026-05-05 12:24:48 basehttp 1724 7640 "GET /api/auth/me HTTP/1.1" 200 99
+INFO 2026-05-05 12:25:20 basehttp 1724 24320 "POST /api/auth/logout HTTP/1.1" 200 24
+INFO 2026-05-05 12:25:33 basehttp 1724 22484 "POST /api/auth/login HTTP/1.1" 200 152
+INFO 2026-05-05 12:26:03 basehttp 1724 7904 "POST /api/auth/logout HTTP/1.1" 200 24
+INFO 2026-05-05 12:26:27 basehttp 1724 9444 "POST /api/auth/register HTTP/1.1" 201 152
+INFO 2026-05-05 12:27:52 basehttp 1724 15516 "POST /api/auth/logout HTTP/1.1" 200 24
+INFO 2026-05-05 12:28:04 basehttp 1724 384 "POST /api/auth/login HTTP/1.1" 200 152
+INFO 2026-05-05 12:28:49 basehttp 1724 22672 "POST /api/auth/logout HTTP/1.1" 200 24
+INFO 2026-05-05 12:28:53 basehttp 1724 9400 "POST /api/auth/login HTTP/1.1" 200 152

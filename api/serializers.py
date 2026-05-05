@@ -1,6 +1,47 @@
 from __future__ import annotations
 
+from django.contrib.auth import get_user_model
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
+
+from .models import ACCOUNT_ROLE_HR, ACCOUNT_ROLES
+
+
+User = get_user_model()
+
+
+class AuthRegisterSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    password = serializers.CharField(write_only=True, min_length=8)
+    role = serializers.ChoiceField(choices=ACCOUNT_ROLES)
+    organization_name = serializers.CharField(required=False, allow_blank=True, max_length=255)
+
+    def validate_email(self, value):
+        return value.strip().lower()
+
+    def validate_password(self, value):
+        try:
+            validate_password(value)
+        except DjangoValidationError as exc:
+            raise serializers.ValidationError(list(exc.messages)) from exc
+        return value
+
+    def validate(self, attrs):
+        email = attrs["email"]
+        if User.objects.filter(username=email).exists() or User.objects.filter(email=email).exists():
+            raise serializers.ValidationError({"email": "An account with this email already exists."})
+        if attrs["role"] == ACCOUNT_ROLE_HR and not attrs.get("organization_name", "").strip():
+            raise serializers.ValidationError({"organization_name": "Organization name is required for HR accounts."})
+        return attrs
+
+
+class AuthLoginSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    password = serializers.CharField(write_only=True)
+
+    def validate_email(self, value):
+        return value.strip().lower()
 
 
 class PredictionInputSerializer(serializers.Serializer):

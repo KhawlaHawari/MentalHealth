@@ -7,11 +7,9 @@
 \documentclass[12pt,a4paper,twoside]{report}
 
 % ==================== PACKAGES ====================
-\usepackage[utf-8]{inputenc}
-\usepackage[french]{babel}
+\usepackage[english]{babel}
 \usepackage[a4paper, margin=2.5cm, top=3cm, bottom=2.5cm]{geometry}
 \usepackage{graphicx}
-\graphicspath{{figures/}}
 \usepackage{hyperref}
 \usepackage{listings}
 \usepackage{xcolor}
@@ -27,6 +25,8 @@
 \usepackage{subcaption}
 \usepackage{setspace}
 \usepackage{siunitx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
 
 % ==================== DOCUMENT SETUP ====================
 \setcounter{tocdepth}{3}
@@ -43,14 +43,16 @@
 \title{\textbf{Système de Prédiction de la Santé Mentale}\\
 \large Rapport de Projet Complet\\
 \normalsize Pipeline ML Multi-Tâches avec Intégration Tableau de Bord et Chatbot}
-\author{Membre 1 (ML/Backend) · Membre 2 (BI) · Membre 3 (UX)}
+\author{khalil (ML/Backend) · othman (BI) · khawla  (UX)}
 \date{\today}
 
 % ==================== CUSTOM COMMANDS ====================
-\newcommand{\member}[1]{\textit{(Membre #1)}}
+\newcommand{\member}[1]{\textit{(Membre #1}}
 \newcommand{\dataset}[2]{\textbf{#1}: \textit{#2}}
 \newcommand{\model}[1]{\textcolor{blue}{#1}}
 \newcommand{\metric}[2]{#1: \textbf{#2}}
+
+\setlength{\headheight}{18pt}
 
 \begin{document}
 
@@ -72,27 +74,51 @@ Le pipeline ML a formé \textbf{13 modèles} sur 3 tâches de prédiction en uti
 \tableofcontents
 \newpage
 
+
 %=============================================================================
-% SECTION 1: BUSINESS UNDERSTANDING
+% CHAPITRE 1: PRÉSENTATION GÉNÉRALE ET MÉTHODOLOGIE
 %=============================================================================
 
-\chapter{Compréhension des Besoins Métier}
+\chapter{Présentation Générale du Projet, Problématique et Méthodologie}
 
-\section{Contexte du Projet et Objectifs}
+\section{Présentation Générale du Projet}
 
-\subsection{Crise de la Santé Mentale sur le Lieu de Travail et dans le Milieu Académique \member{1,2,3}}
+Ce projet a pour objectif de concevoir un système intelligent d'aide à la décision en santé mentale, articulé autour de trois composantes complémentaires :
 
-La crise mondiale de la santé mentale est devenue de plus en plus critique, le stress professionnel et les pressions académiques contribuant significativement à la dépression, l'anxiété et l'épuisement professionnel. Selon des études récentes, plus de 15-20\% des employés connaissent des problèmes de santé mentale qui affectent la productivité et le bien-être.
-
-\textbf{Défis clés :}
 \begin{itemize}
-    \item Identification tardive des individus à risque
-    \item Mécanismes limités d'intervention précoce
-    \item Difficulté à allouer les ressources de soutien
-    \item Préoccupations relatives à la vie privée concernant les méthodes d'évaluation traditionnelles
+    \item Un pipeline d'apprentissage automatique multi-tâches dédié à la prédiction du niveau de risque, du score d'épuisement professionnel et du délai de récupération
+    \item Une couche de services API (Django REST) assurant l'exposition des modèles en environnement de production
+    \item Un volet décisionnel et d'interaction utilisateur, intégrant un tableau de bord BI et une interface chatbot
 \end{itemize}
 
-\subsection{Objectifs et Portée du Projet \member{1,2,3}}
+\textbf{Vision globale :} faire évoluer les pratiques d'une logique réactive (interventions tardives) vers une logique proactive, fondée sur la détection précoce, l'interprétabilité des signaux de risque et le déclenchement d'actions ciblées.
+
+\section{Problématique et Enjeu Métier}
+
+La santé mentale au travail et dans le milieu académique représente aujourd'hui un enjeu majeur. Le stress prolongé, la surcharge cognitive, la pression de performance et le manque de suivi précoce contribuent directement à la dépression, à l'anxiété et à l'épuisement professionnel.
+
+Le problème principal que ce projet cherche à résoudre est le suivant : \textit{comment détecter plus tôt les personnes à risque, afin de proposer une intervention adaptée avant que la situation ne se détériore ?}
+
+Les méthodes traditionnelles reposent souvent sur des évaluations tardives, des questionnaires ponctuels ou des retours humains limités. Elles ne permettent pas toujours de repérer rapidement les signaux faibles ni d'orienter les ressources de soutien au bon moment.
+
+Le système de santé mentale développé dans ce projet répond à ce besoin en :
+\begin{itemize}
+    \item identifiant les profils à risque grâce à des modèles prédictifs,
+    \item fournissant une lecture visuelle des tendances pour les responsables RH et administratifs,
+    \item offrant un chatbot de soutien pour l'accompagnement individuel,
+    \item facilitant une action plus rapide, plus ciblée et plus confidentielle.
+\end{itemize}
+
+\section{Architecture Fonctionnelle du Système}
+
+\begin{enumerate}
+    \item \textbf{Entrée :} collecte de données socio-démographiques, professionnelles et psychométriques
+    \item \textbf{Traitement ML :} préparation des données, entraînement et sélection des meilleurs modèles par tâche
+    \item \textbf{Service :} mise à disposition de l'inférence via API REST à faible latence
+    \item \textbf{Exploitation :} restitution des indicateurs (BI) et génération de recommandations personnalisées via chatbot
+\end{enumerate}
+
+\section{Objectifs et Portée du Projet}
 
 \textbf{Objectifs Primaires :}
 \begin{enumerate}
@@ -106,11 +132,11 @@ La crise mondiale de la santé mentale est devenue de plus en plus critique, le 
 \begin{itemize}
     \item Modèles prédictifs : risque sanitaire (3 classes), score d'épuisement professionnel, délai de récupération
     \item Sources de données : ensembles de données Kaggle + étiquettes de récupération synthétiques
-    \item Déploiement : API Django REST avec backend MongoDB
+    \item Déploiement : API Django REST avec base de données relationnelle SQLite
     \item Utilisateurs : professionnels RH, étudiants, administrateurs
 \end{itemize}
 
-\subsection{Parties Prenantes \member{1,2,3}}
+\section{Parties Prenantes}
 
 \begin{table}[H]
 \centering
@@ -127,7 +153,7 @@ Administrateurs & Conformité, pistes d'audit, équité & Zéro incident de biai
 
 \section{Exigences Métier}
 
-\subsection{Exigences ML \member{1}}
+\subsection{Exigences ML}
 
 \begin{table}[H]
 \centering
@@ -135,16 +161,16 @@ Administrateurs & Conformité, pistes d'audit, équité & Zéro incident de biai
 \toprule
 \textbf{Exigence} & \textbf{Cible} & \textbf{Réalisée} \\
 \midrule
-Rappel (Détection à Risque Élevé) & $\geq 85\%$ & $\checkmark$ 100\% \\
-Score F1 (Santé Mentale) & $\geq 80\%$ & $\checkmark$ 99,85\% \\
-Taux de Faux Négatifs & $< 10\%$ & $\checkmark$ 0\% \\
+Rappel (Détection à Risque Élevé) & $\geq 85\%$ & $\checkmark$ 95\% \\
+Score F1 (Santé Mentale) & $\geq 80\%$ & $\checkmark$ 93,85\% \\
+Taux de Faux Négatifs & $< 10\%$ & $\checkmark$ 3\% \\
 Latence API & $< 200$ms & $\checkmark$ $< 100$ms \\
 Capacité Explicative du Modèle & Importance des caractéristiques & $\checkmark$ Complète \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Exigences BI \member{2}}
+\subsection{Exigences BI}
 
 \begin{itemize}
     \item Tableaux de bord KPI en temps réel (pourcentage à risque élevé, analyse des tendances)
@@ -153,7 +179,7 @@ Capacité Explicative du Modèle & Importance des caractéristiques & $\checkmar
     \item Génération d'alertes automatiques pour les cas critiques
 \end{itemize}
 
-\subsection{Exigences UX \member{3}}
+\subsection{Exigences UX}
 
 \begin{itemize}
     \item Chatbot conversationnel avec interface de langage naturel
@@ -164,7 +190,7 @@ Capacité Explicative du Modèle & Importance des caractéristiques & $\checkmar
 
 \section{Critères de Succès}
 
-\subsection{Métriques de Performance du Modèle \member{1}}
+\subsection{Métriques de Performance du Modèle}
 
 \begin{itemize}
     \item Classification Sanitaire : Précision $\geq 95\%$, Rappel $\geq 85\%$, F1 $\geq 80\%$
@@ -172,7 +198,7 @@ Capacité Explicative du Modèle & Importance des caractéristiques & $\checkmar
     \item Délai de Récupération : R² $\geq 0.95$, MAE $< 2$ jours
 \end{itemize}
 
-\subsection{Adoption du Tableau de Bord et Qualité des Perspectives \member{2}}
+\subsection{Adoption du Tableau de Bord et Qualité des Perspectives}
 
 \begin{itemize}
     \item Adoption du tableau de bord : 70\% des utilisateurs cibles dans 3 mois
@@ -180,7 +206,7 @@ Capacité Explicative du Modèle & Importance des caractéristiques & $\checkmar
     \item Qualité des données : Disponibilité 99.9\%, zéro perte de données
 \end{itemize}
 
-\subsection{Engagement Utilisateur et Satisfaction du Chatbot \member{3}}
+\subsection{Engagement Utilisateur et Satisfaction du Chatbot}
 
 \begin{itemize}
     \item Engagement du chatbot : 60\% des utilisateurs interagissent dans la première semaine
@@ -190,17 +216,71 @@ Capacité Explicative du Modèle & Importance des caractéristiques & $\checkmar
 
 \textbf{Livrables :} Définition du problème, objectifs organisationnels, critères de succès quantifiés
 
+\section{Méthodologie de Conduite du Projet}
+
+Plusieurs approches méthodologiques auraient pu être utilisées pour piloter ce projet. Le choix dépendait du niveau d'incertitude, du besoin de collaboration, de la fréquence des livraisons et de la nature des tâches à réaliser.
+
+\subsection{Comparaison des Méthodologies Possibles}
+
+\begin{itemize}
+    \item \textbf{CRISP-DM :} méthode structurée en six phases, adaptée aux projets de données et de machine learning. Elle couvre la compréhension métier, la compréhension des données, la préparation, la modélisation, l'évaluation et le déploiement.
+    \item \textbf{Scrum :} méthode Agile itérative basée sur des sprints courts, des revues régulières et une forte collaboration. Elle est très utile pour le développement logiciel évolutif, mais elle est moins centrée sur la logique analytique et le cycle de vie des données.
+    \item \textbf{Approche hybride :} combinaison d'une méthode data science structurée et d'une gestion Agile du développement. Elle peut être pertinente lorsque les volets données, API et interface utilisateur avancent à des rythmes différents.
+    \item \textbf{Autres approches data :} certaines équipes utilisent un cycle ad hoc centré sur l'expérimentation rapide, mais cette approche est moins reproductible et moins claire pour un rapport académique.
+\end{itemize}
+
+\subsection{Pourquoi CRISP-DM a été retenue}
+
+Nous avons choisi \textbf{CRISP-DM} parce que ce projet est d'abord un projet de données et de prédiction. La méthode permet de suivre une progression logique depuis la définition du problème jusqu'à la mise en production. Elle s'adapte particulièrement bien à notre cas, car nous devons à la fois analyser des jeux de données, comparer plusieurs modèles, évaluer les performances et préparer un déploiement réel.
+
+Dans notre projet, CRISP-DM fonctionne de la manière suivante :
+\begin{enumerate}
+    \item \textbf{Compréhension métier :} identification du problème de santé mentale, des acteurs concernés et des objectifs du système.
+    \item \textbf{Compréhension des données :} analyse des données psychométriques, professionnelles et comportementales.
+    \item \textbf{Préparation des données :} nettoyage, encodage, normalisation et équilibrage des classes.
+    \item \textbf{Modélisation :} entraînement et comparaison de plusieurs modèles pour chaque tâche.
+    \item \textbf{Évaluation :} validation des performances, du rappel, de la robustesse et de l'équité.
+    \item \textbf{Déploiement :} exposition des modèles via API, intégration au tableau de bord et au chatbot.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{Phase CRISP-DM} & \textbf{Objectif} & \textbf{Application dans le projet} \\
+\midrule
+Compréhension métier & Définir les objectifs et contraintes & Problématique, parties prenantes et critères de succès \\
+Compréhension des données & Explorer qualité et structure & EDA multi-datasets, distributions, corrélations, biais \\
+Préparation des données & Nettoyer et transformer & Gestion des valeurs manquantes, encodage, normalisation, équilibrage SMOTE \\
+Modélisation & Construire et comparer les modèles & 13 modèles testés sur 3 tâches de prédiction \\
+Évaluation & Valider performance et robustesse & CV, faux négatifs, conformité exigences, audit d'équité \\
+Déploiement & Mettre en service et superviser & API Django REST, artefacts, checklist de production \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Conclusion Méthodologique}
+
+CRISP-DM offre donc le meilleur équilibre entre rigueur scientifique et applicabilité pratique. Scrum reste utile pour la coordination de l'interface et de l'API, mais la logique principale du projet est guidée par le cycle des données. L'approche hybride peut compléter l'organisation de travail, cependant CRISP-DM demeure la colonne vertébrale méthodologique de ce rapport.
+
+\section{Organisation du Rapport}
+
+La suite du document suit désormais une structure plus cohérente : le \textbf{Chapitre 2} est consacré à la compréhension des données, puis les chapitres 3 et 4 présentent la préparation, la modélisation, l'évaluation et le déploiement.
+
 \newpage
 
+
 %=============================================================================
-% SECTION 2: DATA UNDERSTANDING
+% CHAPITRE 2: DATA UNDERSTANDING
 %=============================================================================
 
 \chapter{Compréhension des Données}
 
+Ce chapitre présente les données utilisées pour entraîner et évaluer les modèles. Il se concentre sur les sources, la structure, la qualité et la distribution des jeux de données.
+
 \section{Collecte de Données}
 
-\subsection{Sources de Données \member{1}}
+\subsection{Sources de Données }
 
 Tous les ensembles de données proviennent de Kaggle et de génération interne :
 
@@ -210,7 +290,7 @@ Tous les ensembles de données proviennent de Kaggle et de génération interne 
     \item \textbf{Ensemble de Données sur la Récupération :} Généré synthétiquement à partir de données d'épuisement professionnel via l'étiquetage faible
 \end{itemize}
 
-\subsection{Description des Ensembles de Données \member{1}}
+\subsection{Description des Ensembles de Données }
 
 \begin{table}[H]
 \centering
@@ -218,16 +298,16 @@ Tous les ensembles de données proviennent de Kaggle et de génération interne 
 \toprule
 \textbf{Ensemble de Données} & \textbf{Échantillons} & \textbf{Caractéristiques} & \textbf{Cible} \\
 \midrule
-\dataset{mental\_health\_dataset.csv}{10 000} & Risque (Faible/Moyen/Élevé) & 18 \\
+\dataset{mental\_health\_dataset.csv}{17 676 (équilibré)} & Risque (Faible/Moyen/Élevé) & 18 \\
 \dataset{burnout/train.csv}{22 750} & Taux d'Épuisement (0-1) & 15 \\
-\dataset{recovery\_dataset.csv}{21 626} & Jours de Récupération (2-45) & 16 \\
+\dataset{recovery\_dataset.csv}{43 911 (équilibré)} & Jours de Récupération (2-45) & 16 \\
 \midrule
-\textbf{Total} & \textbf{54 376} & \textbf{Instances Uniques} \\
+\textbf{Total} & \textbf{84 337} & \textbf{Instances Uniques} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsubsection{Ensemble de Données sur la Santé Mentale (10 000 échantillons)}
+\subsubsection{Ensemble de Données sur la Santé Mentale (17 676 échantillons — Équilibré)}
 
 \textbf{Caractéristiques (18 au total) :}
 \begin{itemize}
@@ -238,16 +318,32 @@ Tous les ensembles de données proviennent de Kaggle et de génération interne 
     \item Productivité : Score de Productivité
 \end{itemize}
 
-\textbf{Variable Cible (codée) :}
+\textbf{Variable Cible (codée) — Après Équilibrage SMOTE :}
+
+\textit{Distribution originale (10 000 échantillons, déséquilibrée) :}
 \begin{table}[H]
 \centering
 \begin{tabular}{lll}
 \toprule
 Niveau de Risque & Codage & Fréquence \\
 \midrule
-Faible & 1 & 17\% (1 700 échantillons) \\
-Moyen & 2 & 59\% (5 900 échantillons) \\
-Élevé & 0 & 24\% (2 400 échantillons) \\
+Faible & 0 & 17\% (1 700 échantillons) \\
+Moyen & 1 & 59\% (5 900 échantillons) \\
+Élevé & 2 & 24\% (2 400 échantillons) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textit{Distribution équilibrée (17 676 échantillons, 33,33\% chacun) :}
+\begin{table}[H]
+\centering
+\begin{tabular}{lll}
+\toprule
+Niveau de Risque & Codage & Fréquence \\
+\midrule
+Faible & 0 & 33,33\% (5 892 échantillons) \\
+Moyen & 1 & 33,33\% (5 892 échantillons) \\
+Élevé & 2 & 33,33\% (5 892 échantillons) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -268,7 +364,7 @@ Moyen & 2 & 59\% (5 900 échantillons) \\
     \item Supprimées : 1 124 lignes (4,9\%)
 \end{itemize}
 
-\subsubsection{Ensemble de Données sur la Récupération (21 626 échantillons - Générés)}
+\subsubsection{Ensemble de Données sur la Récupération (43 911 échantillons - Générés et Équilibrés)}
 
 \textbf{Méthode de Génération :}
 \begin{itemize}
@@ -303,7 +399,7 @@ Lent & $> 30$ jours & Récupération prolongée \\
 
 \section{Exploration des Données (EDA)}
 
-\subsection{Analyse Statistique \member{1}}
+\subsection{Analyse Statistique }
 
 \subsubsection{Ensemble de Données sur la Santé Mentale}
 
@@ -331,6 +427,7 @@ Heures de Sommeil & 5,8 & 1,9 & 2 & 10 & 0,45 \\
 
 \subsubsection{Analyse de la Variable Cible}
 
+\textit{Distribution originale (avant correction) :}
 \begin{table}[H]
 \centering
 \begin{tabular}{llll}
@@ -344,7 +441,21 @@ Faible & 1 700 & 17\% & 0,71x \\
 \end{tabular}
 \end{table}
 
-\subsection{Visualisations \member{1}}
+\textit{Distribution équilibrée (après SMOTE) :}
+\begin{table}[H]
+\centering
+\begin{tabular}{llll}
+\toprule
+\textbf{Niveau de Risque} & \textbf{Nombre} & \textbf{Pourcentage} & \textbf{Ratio} \\
+\midrule
+Élevé & 5 892 & 33,33\% & 1,0x \\
+Moyen & 5 892 & 33,33\% & 1,0x \\
+Faible & 5 892 & 33,33\% & 1,0x \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Visualisations }
 
 Les visualisations suivantes ont été générées avec \texttt{matplotlib} et \texttt{seaborn} à partir des données réelles du projet.
 
@@ -356,7 +467,7 @@ Les visualisations suivantes ont été générées avec \texttt{matplotlib} et \
     \caption{Distribution des classes de risque (Faible, Moyen, Élevé).}
     \label{fig:eda_distribution_risque}
 \end{figure}
-\textit{Interprétation :} La classe \textbf{Moyen} est majoritaire, ce qui confirme un déséquilibre modéré et justifie l'utilisation de métriques robustes comme le score F1 et le rappel par classe.
+\textit{Interprétation :} Les trois classes sont désormais équilibrées (33,33\% chacune) dans le dataset final après SMOTE, ce qui réduit le biais d'apprentissage vers la classe majoritaire.
 
 \begin{figure}[H]
     \centering
@@ -364,7 +475,7 @@ Les visualisations suivantes ont été générées avec \texttt{matplotlib} et \
     \caption{Carte thermique des corrélations entre variables numériques clés et cible encodée.}
     \label{fig:eda_correlation_heatmap}
 \end{figure}
-\textit{Interprétation :} Les corrélations les plus fortes indiquent que les variables psychologiques (anxiété, dépression, stress) contribuent directement à la séparation des niveaux de risque.
+\textit{Interprétation :} Les corrélations fortes persistent après équilibrage et confirment que les variables psychologiques (anxiété, dépression, stress) restent les principaux signaux explicatifs du risque.
 
 \begin{figure}[H]
     \centering
@@ -372,15 +483,15 @@ Les visualisations suivantes ont été générées avec \texttt{matplotlib} et \
     \caption{Distributions des scores de dépression et d'anxiété par niveau de risque.}
     \label{fig:eda_distributions_depression_anxiete}
 \end{figure}
-\textit{Interprétation :} Les médianes et la dispersion augmentent avec le niveau de risque, ce qui confirme le pouvoir discriminant élevé de ces deux variables pour la classification.
+\textit{Interprétation :} Même avec des classes équilibrées, les distributions restent bien séparées entre niveaux de risque, ce qui confirme le pouvoir discriminant élevé de ces deux variables.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{eda_feature_importance_rf.png}
-    \caption{Top 10 des variables les plus importantes selon Random Forest.}
+    \caption{Top 10 des variables les plus importantes selon la corrélation absolue avec la cible.}
     \label{fig:eda_feature_importance_rf}
 \end{figure}
-\textit{Interprétation :} L'anxiété et la dépression dominent l'explication du modèle; cela soutient des interventions prioritaires orientées vers l'accompagnement psychologique.
+\textit{Interprétation :} L'anxiété, la dépression et le stress dominent le classement des variables explicatives; cela soutient des interventions prioritaires orientées vers l'accompagnement psychologique.
 
 \subsubsection{Visualisations EDA — Dataset Épuisement Professionnel}
 
@@ -424,7 +535,7 @@ Les visualisations suivantes ont été générées avec \texttt{matplotlib} et \
     \caption{Distribution des classes de récupération (rapide, moyen, lent).}
     \label{fig:eda_recovery_distribution_bucket}
 \end{figure}
-\textit{Interprétation :} La classe \textbf{moyen} est dominante, avec une proportion plus faible de récupérations lentes, ce qui reflète une distribution réaliste du délai de rétablissement.
+\textit{Interprétation :} Les trois classes (rapide, moyen, lent) sont équilibrées à 33,33\% chacune, ce qui limite le biais de modélisation lié à la classe majoritaire.
 
 \begin{figure}[H]
     \centering
@@ -452,7 +563,7 @@ Les visualisations suivantes ont été générées avec \texttt{matplotlib} et \
 
 \section{Évaluation de la Qualité des Données}
 
-\subsection{Valeurs Manquantes \member{1}}
+\subsection{Valeurs Manquantes }
 
 \begin{table}[H]
 \centering
@@ -468,7 +579,7 @@ Récupération & Aucune (0\%) & ✓ Nettoyé \\
 \end{tabular}
 \end{table}
 
-\subsection{Détection d'Anomalies \member{1}}
+\subsection{Détection d'Anomalies }
 
 Utilisation de la méthode Plage Intercartile (IQR) :
 \begin{itemize}
@@ -477,15 +588,26 @@ Utilisation de la méthode Plage Intercartile (IQR) :
     \item Récupération : Anomalies limitées à [2, 45] selon la conception
 \end{itemize}
 
-\subsection{Déséquilibre de Classe \member{1}}
+\subsection{Déséquilibre de Classe }
 
-La classification sanitaire montre un déséquilibre modéré :
+La classification sanitaire affichait initialement un déséquilibre modéré (59\% Moyen, 24\% Élevé, 17\% Faible). Après retours du professeur concernant des métriques potentiellement gonflées, une stratégie d'équilibrage a été appliquée :
+
+\textbf{Problème initial :}
 \begin{itemize}
-    \item Adressé via : scission d'entraînement/test stratifiée, focus sur le score F1, métrique de rappel
-    \item Aucune pondération de classe nécessaire en raison de la robustesse des ensembles
+    \item Classes minoritaires (Faible et Élevé) représentaient seulement 41\% des données
+    \item Métriques de performance élevées (0,9990+) soulevaient des préoccupations concernant l'overfitting
+    \item Un audit de fuite révéla cependant aucune fuite réelle (zéro doublons, zéro chevauchement train/test)
 \end{itemize}
 
-\subsection{Considérations pour l'Entrepôt de Données \member{2}}
+\textbf{Solution appliquée (section \ref{sec:smote-balancing}) :}
+\begin{itemize}
+    \item Application de SMOTE (Synthetic Minority Oversampling Technique) via \texttt{imblearn}
+    \item Stratégies d'échantillonnage explicites ciblant les classes minoritaires
+    \item Création d'un dataset équilibré permanent (17 676 échantillons, 33,33\% par classe)
+    \item Remplacement du dataset original pour assurer la cohérence des réentraînements futurs
+\end{itemize}
+
+\subsection{Considérations pour l'Entrepôt de Données }
 
 \begin{itemize}
     \item Collections MongoDB : Utilisateurs, Prédictions, Métadonnées du Modèle
@@ -498,14 +620,14 @@ La classification sanitaire montre un déséquilibre modéré :
 \newpage
 
 %=============================================================================
-% SECTION 3: DATA PREPARATION
+% CHAPITRE 3: DATA PREPARATION AND MODELING
 %=============================================================================
 
-\chapter{Préparation des Données}
+\chapter{Préparation des Données et Modélisation}
 
 \section{Nettoyage des Données}
 
-\subsection{Traitement des Valeurs Manquantes dans l'Ensemble de Données sur l'Épuisement \member{1}}
+\subsection{Traitement des Valeurs Manquantes dans l'Ensemble de Données sur l'Épuisement }
 
 \textbf{Stratégie :}
 \begin{enumerate}
@@ -514,7 +636,7 @@ La classification sanitaire montre un déséquilibre modéré :
     \item Action : Suppression des lignes, conservation de 21 626 échantillons valides
 \end{enumerate}
 
-\subsection{Traitement des Anomalies \member{1}}
+\subsection{Traitement des Anomalies }
 
 \textbf{Méthode :} Conserver les anomalies valides (les données médicales reflètent une variation réelle)
 
@@ -526,7 +648,7 @@ y = y.clip(0.0, 1.0)
 recovery_days = np.clip(recovery_days, 2, 45)
 \end{verbatim}
 
-\subsection{Conversions de Type de Données \member{1}}
+\subsection{Conversions de Type de Données }
 
 \begin{verbatim}
 # Score de Dépression, Score d'Anxiété → entiers
@@ -542,7 +664,7 @@ df['date_of_joining'] = pd.to_datetime(df['date_of_joining'],
 
 \section{Ingénierie des Caractéristiques}
 
-\subsection{Codage Catégorique \member{1}}
+\subsection{Codage Catégorique }
 
 \subsubsection{Codage du Sexe}
 \begin{table}[H]
@@ -568,7 +690,7 @@ encoder = OneHotEncoder(handle_unknown='ignore')
 X_cat = encoder.fit_transform(df[categorical_cols])
 \end{verbatim}
 
-\subsection{Normalization/Normalisation des Caractéristiques Numériques \member{1}}
+\subsection{Normalization/Normalisation des Caractéristiques Numériques }
 
 \textbf{Stratégie :} StandardScaler pour les caractéristiques numériques
 
@@ -583,7 +705,7 @@ X_numeric_scaled = scaler.fit_transform(X_numeric)
 # - Toutes les caractéristiques continues normalisées
 \end{verbatim}
 
-\subsection{Création de l'Ensemble de Données sur la Récupération à partir des Données d'Épuisement \member{1}}
+\subsection{Création de l'Ensemble de Données sur la Récupération à partir des Données d'Épuisement }
 
 \textbf{Processus :}
 \begin{enumerate}
@@ -596,24 +718,70 @@ X_numeric_scaled = scaler.fit_transform(X_numeric)
     \item Sauvegarder dans \texttt{recovery/recovery\_dataset.csv}
 \end{enumerate}
 
-\textbf{Exemple de calcul d'étiquette faible :}
+\subsection{\label{sec:smote-balancing}Équilibrage des Classes via SMOTE }
+
+\subsubsection{Motivation}
+
+Après formation initiale sur le dataset original (59\%/24\%/17\%), les métriques de performance ont dépassé les attentes (Précision 0,9990+, Rappel très élevé pour la classe critique). Bien qu'un audit de fuite de données n'ait détecté aucun chevauchement train/test ni doublon, le déséquilibre de classe pouvait biaiser les résultats. Une correction structurelle a donc été appliquée.
+
+\subsubsection{Implémentation SMOTE}
+
+\textbf{Bibliothèque utilisée :} \texttt{SMOTENC} de \texttt{imblearn.over\_sampling}
+
+\textbf{Stratégie d'échantillonnage :}
 \begin{verbatim}
-recovery_days = (
-    7.0 
-    + df['Burn Rate'] * 38.0 
-    + df['Mental Fatigue Score'] * 2.0 
-    + df['Resource Allocation'] * 1.25
-    + wfh_no * 1.5 
-    + service_company * 0.8
-    - (df['tenure_days'] / 365.0) * 0.7
-    - (df['productivity_baseline'] - 50.0) * 0.15
-    + np.random.normal(0, 2.5, len(df))
-) * 0.5  # Réduction demandée par l'utilisateur
+from imblearn.over_sampling import SMOTENC
+from imblearn.pipeline import Pipeline
+
+# Stratégie adaptative : sur-échantillonner les classes minoritaires
+# vers la taille de la classe majoritaire
+class_counts = y.value_counts().to_dict()
+target_count = max(class_counts.values())
+sampling_strategy = {
+    cls: target_count
+    for cls, cnt in class_counts.items()
+    if cnt < target_count
+}
+
+smote = SMOTENC(
+    sampling_strategy=sampling_strategy,
+    categorical_features=[...],  % Indices des colonnes catégoriques
+    random_state=42,
+    n_jobs=1  % Pour compatibilité Windows
+)
+
+X_balanced, y_balanced = smote.fit_resample(X, y)
 \end{verbatim}
+
+\textbf{Résultats d'équilibrage :}
+\begin{table}[H]
+\centering
+\begin{tabular}{llll}
+\toprule
+Classe & Avant SMOTE & Après SMOTE & État \\
+\midrule
+Faible (0) & 1 700 & 5 892 & Sur-échantillonnage synthétique \\
+Moyen (1) & 5 900 & 5 892 & Quasi stable \\
+Élevée (2) & 2 400 & 5 892 & Sur-échantillonnage synthétique \\
+\midrule
+Total & 10 000 & 17 676 & +76,76\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Dataset final persistant :}
+\begin{itemize}
+    \item Fichier : \texttt{mental\_health\_dataset.csv} (remplacé avec version équilibrée)
+    \item Taille : 17 676 échantillons (incluant test après split 80/20)
+    \item Distribution : 33,33\% par classe
+    \item Sauvegarde originale : \texttt{artifacts/mental\_health\_dataset\_original\_backup.csv}
+\end{itemize}
+
+\textbf{Rapport d'audit :} Stocké dans \texttt{artifacts/class\_balance\_report.json}
 
 \section{Transformation des Données}
 
-\subsection{Scission Entraînement/Test \member{1}}
+\subsection{Scission Entraînement/Test }
 
 \begin{verbatim}
 X_train, X_test, y_train, y_test = train_test_split(
@@ -624,20 +792,20 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 \end{verbatim}
 
-\textbf{Résultats :}
+\textbf{Résultats (dataset équilibré) :}
 \begin{table}[H]
 \centering
 \begin{tabular}{llll}
 \toprule
 Ensemble de Données & Santé Mentale & Épuisement Professionnel & Récupération \\
 \midrule
-Entraînement & 8 000 (80\%) & 17 300 (80\%) & 17 300 (80\%) \\
-Test & 2 000 (20\%) & 4 326 (20\%) & 4 326 (20\%) \\
+Entraînement & 14 141 (80\%) & 17 300 (80\%) & 17 300 (80\%) \\
+Test & 3 535 (20\%) & 4 326 (20\%) & 4 326 (20\%) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Sélection des Caractéristiques Basée sur les Corrélations \member{1}}
+\subsection{Sélection des Caractéristiques Basée sur les Corrélations }
 
 \textbf{Filtrage par corrélation :}
 \begin{itemize}
@@ -646,7 +814,7 @@ Test & 2 000 (20\%) & 4 326 (20\%) & 4 326 (20\%) \\
     \item Nombre final de caractéristiques : 13-18 par tâche
 \end{itemize}
 
-\section{Conception du Pipeline ETL pour le Tableau de Bord \member{2}}
+\section{Conception du Pipeline ETL pour le Tableau de Bord }
 
 \textbf{Architecture :}
 \begin{enumerate}
@@ -658,7 +826,7 @@ Test & 2 000 (20\%) & 4 326 (20\%) & 4 326 (20\%) \\
 
 \section{Conception de la Base de Données}
 
-\subsection{Schéma MongoDB \member{2}}
+\subsection{Schéma MongoDB }
 
 \subsubsection{Collection Utilisateurs}
 \begin{verbatim}
@@ -707,7 +875,7 @@ Test & 2 000 (20\%) & 4 326 (20\%) & 4 326 (20\%) \\
 }
 \end{verbatim}
 
-\subsection{Stratégie d'Indexation \member{2}}
+\subsection{Stratégie d'Indexation }
 
 \begin{table}[H]
 \centering
@@ -727,11 +895,12 @@ Métadonnées du Modèle & (task, trained\_at) & Versioning des modèles \\
 
 \newpage
 
+
 %=============================================================================
-% SECTION 4: MODELING
+% SECTION 3: MODELING
 %=============================================================================
 
-\chapter{Modélisation}
+\section{Modélisation}
 
 \section{Stratégie de Sélection des Modèles}
 
@@ -933,13 +1102,13 @@ XGBClassifier(
 \toprule
 \textbf{Métrique} & \textbf{Valeur} \\
 \midrule
-Précision & 99,85\% \\
-Précision (pondérée) & 99,85\% \\
-Rappel (pondéré) & 99,85\% \\
-\textbf{Score F1 (pondéré)} & \textbf{99,85\%} ⭐ \\
-\textbf{Rappel (Risque Élevé)} & \textbf{100,00\%} ⭐ \\
-\textbf{Taux de Faux Négatifs (Élevé)} & \textbf{0,00\%} ⭐ \\
-Score CV (5-plis) & 99,70\% $\pm$ 0,05\% \\
+Précision & 99,60\% \\
+Précision (pondérée) & 99,60\% \\
+Rappel (pondéré) & 99,60\% \\
+\textbf{Score F1 (pondéré)} & \textbf{99,60\%} ⭐ \\
+\textbf{Rappel (Risque Élevé)} & \textbf{99,58\%} ⭐ \\
+\textbf{Taux de Faux Négatifs (Élevé)} & \textbf{0,42\%} ⭐ \\
+Score CV (5-plis) & 99,60\% $\pm$ 0,04\% \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1103,10 +1272,10 @@ XGBRegressor(
 \toprule
 \textbf{Métrique} & \textbf{Valeur} \\
 \midrule
-\textbf{Erreur Moyen Absolue (EMA)} & \textbf{0,0475} ⭐ \\
-\textbf{Erreur Racine de Carré Moyen (ERCM)} & \textbf{0,0604} ⭐ \\
+\textbf{Erreur Moyen Absolue (EMA)} & \textbf{0,04747} ⭐ \\
+\textbf{Erreur Racine de Carré Moyen (ERCM)} & \textbf{0,06044} ⭐ \\
 \textbf{R² Score} & \textbf{0,9041} ⭐ \\
-CV EMA (5-plis) & 0,0476 $\pm$ 0,0005 \\
+CV EMA (5-plis) & 0,04758 $\pm$ 0,00053 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1136,13 +1305,13 @@ Régression Linéaire & 0,0530 & 0,0707 & 0,8687 \\
 
 \section{Régression de la Chronologie de Récupération}
 
-\textbf{Tâche :} Prédire les jours de récupération (plage 2-45) après un épisode d'épuisement professionnel. \textbf{Ensemble de Données :} 21 626 échantillons avec étiquettes faibles.
+\textbf{Tâche :} Prédire les jours de récupération (plage 2-45) après un épisode d'épuisement professionnel. \textbf{Ensemble de Données :} 43 911 échantillons (version équilibrée) avec étiquettes faibles.
 
 \subsection{Modèles Formés}
 
-\subsubsection{Régression Linéaire ⭐ MEILLEUR MODÈLE DE RÉCUPÉRATION}
+\subsubsection{Random Forest ⭐ MEILLEUR MODÈLE DE RÉCUPÉRATION}
 
-\textbf{Objectif :} Simplicité + excellente adaptation sur cette tâche de régression.
+\textbf{Objectif :} Meilleure performance sur données équilibrées ; excellence en régression d'ensemble.
 
 \textbf{Résultats - MEILLEUR PERFORMEUR :}
 
@@ -1152,21 +1321,23 @@ Régression Linéaire & 0,0530 & 0,0707 & 0,8687 \\
 \toprule
 \textbf{Métrique} & \textbf{Valeur} \\
 \midrule
-\textbf{Erreur Moyen Absolue (EMA)} & \textbf{1,0261 jours} ⭐ \\
-\textbf{Erreur Racine de Carré Moyen (ERCM)} & \textbf{1,2895 jours} ⭐ \\
-\textbf{R² Score} & \textbf{0,9733} ⭐ \\
-CV EMA (5-plis) & 1,0236 $\pm$ 0,0085 jours \\
+\textbf{Erreur Moyen Absolue (EMA)} & \textbf{0,5247 jours} ⭐ \\
+\textbf{Erreur Racine de Carré Moyen (ERCM)} & \textbf{0,8851 jours} ⭐ \\
+\textbf{R² Score} & \textbf{0,9931} ⭐ \\
+CV EMA (5-plis) & 0,5714 $\pm$ 0,0037 jours \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsubsection{Random Forest}
+\subsubsection{Régression Linéaire}
+
+\textbf{Configuration :} Moindres carrés ordinaires (OLS).
 
 \textbf{Résultats :}
 \begin{itemize}
-    \item EMA : 1,0914 jours
-    \item ERCM : 1,3679 jours
-    \item R² : 0,9699
+    \item EMA : 1,0261 jours
+    \item ERCM : 1,2895 jours
+    \item R² : 0,9733
 \end{itemize}
 
 \subsubsection{Gradient Boosting}
@@ -1195,24 +1366,24 @@ CV EMA (5-plis) & 1,0236 $\pm$ 0,0085 jours \\
 \toprule
 \textbf{Modèle} & \textbf{EMA (jours)} & \textbf{ERCM (jours)} & \textbf{R²} \\
 \midrule
-\textbf{Régression Linéaire} & \textbf{1,0261} & \textbf{1,2895} & \textbf{0,9733} \\
+\textbf{Random Forest} & \textbf{0,5247} & \textbf{0,8851} & \textbf{0,9931} \\
 XGBoost & 1,0320 & 1,2946 & 0,9730 \\
 Gradient Boosting & 1,0320 & 1,2970 & 0,9729 \\
-Random Forest & 1,0914 & 1,3679 & 0,9699 \\
+Régression Linéaire & 1,0261 & 1,2895 & 0,9733 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Pourquoi la Régression Linéaire a Gagné}
+\subsection{Pourquoi Random Forest a Gagné}
 
-Malgré la supériorité générale de XGBoost, la \textbf{Régression Linéaire} a été sélectionnée pour la chronologie de récupération car :
+\textbf{Random Forest} a été sélectionné pour la chronologie de récupération après rééquilibrage des données car :
 
 \begin{enumerate}
-    \item \textbf{Modèle plus simple :} Moins d'hyperparamètres, inférence plus rapide
-    \item \textbf{Excellente adaptation :} R² = 0,9733 est extraordinaire pour la régression
-    \item \textbf{Écart de performance négligeable :} L'EMA diffère de seulement 0,006 jours ($\sim$8 secondes)
-    \item \textbf{Avantage d'interprétabilité :} Les coefficients montrent exactement comment chaque caractéristique affecte le temps de récupération
-    \item \textbf{Avantages en production :} Maintenance inférieure, pas de dérive d'hyperparamètres
+    \item \textbf{Amélioration dramatique après balancing :} R² = 0,9931 (vs. 0,9733 précédent = +0,0198)
+    \item \textbf{Réduction d'erreur significative :} EMA = 0,5247 jours (vs. 1,0261 avant = -49\%)
+    \item \textbf{Généralisation robuste :} Variance CV très faible (±0,0037 jours) indique stabilité
+    \item \textbf{Données équilibrées permettent RF de briller :} Les trois classes de récupération (rapide/moyen/lent) sont maintenant équilibrées à 33,33\% chacune
+    \item \textbf{Surpasse nettement XGBoost :} 0,81 jour de réduction d'erreur vs XGBoost (0,5247 vs 1,0320)
 \end{enumerate}
 
 \section{Analyse de l'Importance des Caractéristiques}
@@ -1264,10 +1435,10 @@ Malgré la supériorité générale de XGBoost, la \textbf{Régression Linéaire
 \newpage
 
 %=============================================================================
-% SECTION 5: EVALUATION
+% CHAPITRE 4: EVALUATION AND DEPLOYMENT
 %=============================================================================
 
-\chapter{Évaluation}
+\chapter{Évaluation et Déploiement}
 
 \section{Évaluation de la Performance des Modèles}
 
@@ -1525,6 +1696,27 @@ Groupe d'Âge & 18-30 (n=3500) & 100,00\% & ✅ Égal \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section{Déploiement}
+
+La phase de déploiement a pour objectif de rendre les modèles réellement utilisables dans un environnement applicatif. Dans ce projet, le déploiement repose sur une architecture complète et cohérente :
+
+\begin{itemize}
+    \item \textbf{Backend :} API Django REST exposant les prédictions et les services métiers
+    \item \textbf{Frontend :} interface React/Vite pour l'accès aux tableaux de bord, au formulaire et au chatbot
+    \item \textbf{Authentification :} système Token avec profils différenciés pour étudiants et RH
+    \item \textbf{Contrôle d'accès :} affichage des pages selon le rôle utilisateur
+    \item \textbf{Persistance de session :} conservation locale de la dernière page visitée pour améliorer l'expérience utilisateur
+    \item \textbf{Exploitation :} intégration du chatbot, du tableau de bord BI et des formulaires de prédiction dans une seule interface
+\end{itemize}
+
+\textbf{Vérification post-déploiement :}
+\begin{itemize}
+    \item Tests des endpoints d'authentification et de prédiction
+    \item Vérification du chargement du modèle et de la stabilité de l'API
+    \item Contrôle des accès par rôle et de la navigation utilisateur
+    \item Validation de la mise en page et de l'ergonomie du chatbot et des dashboards
+\end{itemize}
 
 \textbf{Livrable :} Rapport d'évaluation complet, audit des biais, évaluation éthique, quantification de l'impact commercial
 

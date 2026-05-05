@@ -9,10 +9,12 @@ from typing import Any, Dict, List, Tuple
 import joblib
 import numpy as np
 import pandas as pd
+from imblearn.over_sampling import SMOTE
+from imblearn.pipeline import Pipeline as ImbPipeline
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.inspection import permutation_importance
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import classification_report, confusion_matrix, f1_score, recall_score
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score, precision_score, recall_score
 from sklearn.model_selection import StratifiedKFold, cross_validate, train_test_split
 from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
@@ -21,12 +23,22 @@ from xgboost import XGBClassifier
 
 from .feature_engineering import (
     FEATURE_COLUMNS,
-    INT_TO_RISK,
     RISK_TO_INT,
     build_preprocessor,
     get_feature_names_from_preprocessor,
     validate_and_split_features,
 )
+
+
+def build_smote_sampling_strategy(y_train: pd.Series) -> Dict[int, int]:
+    counts = y_train.value_counts().to_dict()
+    target_count = int(max(counts.values()))
+    strategy: Dict[int, int] = {}
+    for class_id, current_count in counts.items():
+        current = int(current_count)
+        if current < target_count:
+            strategy[int(class_id)] = target_count
+    return strategy
 
 
 def build_models(random_state: int) -> Dict[str, Any]:
@@ -60,7 +72,6 @@ def build_models(random_state: int) -> Dict[str, Any]:
 def evaluate_model(name: str, pipe: Pipeline, X_train, X_test, y_train, y_test) -> Dict[str, Any]:
     pipe.fit(X_train, y_train)
     y_pred = pipe.predict(X_test)
-    high_label = RISK_TO_INT["High"]
     report = classification_report(
         y_test,
         y_pred,
@@ -71,6 +82,8 @@ def evaluate_model(name: str, pipe: Pipeline, X_train, X_test, y_train, y_test) 
     )
     recall_high = report["High"]["recall"]
     f1_high = report["High"]["f1-score"]
+    accuracy = accuracy_score(y_test, y_pred)
+    precision_weighted = precision_score(y_test, y_pred, average="weighted", zero_division=0)
     f1_weighted = f1_score(y_test, y_pred, average="weighted")
     recall_weighted = recall_score(y_test, y_pred, average="weighted")
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
@@ -80,11 +93,13 @@ def evaluate_model(name: str, pipe: Pipeline, X_train, X_test, y_train, y_test) 
         y_train,
         cv=cv,
         scoring={"f1_weighted": "f1_weighted", "recall_weighted": "recall_weighted"},
-        n_jobs=-1,
+        n_jobs=1,
     )
     return {
         "model": name,
         "pipeline": pipe,
+        "accuracy": accuracy,
+        "precision_weighted": precision_weighted,
         "recall_high": recall_high,
         "f1_high": f1_high,
         "f1_weighted": f1_weighted,
@@ -96,6 +111,46 @@ def evaluate_model(name: str, pipe: Pipeline, X_train, X_test, y_train, y_test) 
         "cv_recall_weighted_mean": float(np.mean(cv_scores["test_recall_weighted"])),
         "confusion_matrix": confusion_matrix(y_test, y_pred, labels=[0, 1, 2]).tolist(),
     }
+
+
+def train_experiment(
+    X_train: pd.DataFrame,
+    X_test: pd.DataFrame,
+    y_train: pd.Series,
+    y_test: pd.Series,
+    random_state: int,
+    use_smote: bool,
+) -> Tuple[pd.DataFrame, Dict[str, Pipeline]]:
+    results: List[Dict[str, Any]] = []
+    trained: Dict[str, Pipeline] = {}
+
+    for model_name, estimator in build_models(random_state).items():
+        steps: List[Tuple[str, Any]] = [("preprocessor", build_preprocessor())]
+        if use_smote:
+            smote_strategy = build_smote_sampling_strategy(y_train)
+            if smote_strategy:
+                steps.append(
+                    (
+                        "sampler",
+                        SMOTE(
+                            random_state=random_state,
+                            sampling_strategy=smote_strategy,
+                        ),
+                    )
+                )
+        steps.append(("classifier", estimator))
+        pipe = ImbPipeline(steps=steps)
+
+        res = evaluate_model(model_name, pipe, X_train, X_test, y_train, y_test)
+        trained[model_name] = res.pop("pipeline")
+        results.append(res)
+
+    report_df = pd.DataFrame(results)
+    report_df = report_df.sort_values(
+        by=["meets_recall_requirement", "meets_f1_requirement", "f1_high", "recall_high", "f1_weighted"],
+        ascending=False,
+    ).reset_index(drop=True)
+    return report_df, trained
 
 
 def extract_feature_importance(best_pipeline: Pipeline, X_test: pd.DataFrame, y_test: pd.Series) -> List[Dict[str, Any]]:
@@ -112,7 +167,7 @@ def extract_feature_importance(best_pipeline: Pipeline, X_test: pd.DataFrame, y_
         importances = coef.mean(axis=0)
     else:
         perm = permutation_importance(
-            best_pipeline, X_test, y_test, n_repeats=8, random_state=42, scoring="f1_weighted", n_jobs=-1
+            best_pipeline, X_test, y_test, n_repeats=8, random_state=42, scoring="f1_weighted", n_jobs=1
         )
         importances = perm.importances_mean
 
@@ -135,19 +190,20 @@ def train_all(
         bundle.X, bundle.y, test_size=0.2, random_state=random_state, stratify=bundle.y
     )
 
-    results: List[Dict[str, Any]] = []
-    trained: Dict[str, Pipeline] = {}
-    for model_name, estimator in build_models(random_state).items():
-        pipe = Pipeline([("preprocessor", build_preprocessor()), ("classifier", estimator)])
-        res = evaluate_model(model_name, pipe, X_train, X_test, y_train, y_test)
-        trained[model_name] = res.pop("pipeline")
-        results.append(res)
+    class_distribution = y_train.value_counts().sort_index().to_dict()
+    smote_target_distribution = {
+        str(RISK_TO_INT["Low"]): int(class_distribution[RISK_TO_INT["Medium"]]),
+        str(RISK_TO_INT["Medium"]): int(class_distribution[RISK_TO_INT["Medium"]]),
+        str(RISK_TO_INT["High"]): int(class_distribution[RISK_TO_INT["Medium"]]),
+    }
+    report_baseline_df, _trained_baseline = train_experiment(
+        X_train, X_test, y_train, y_test, random_state=random_state, use_smote=False
+    )
+    report_smote_df, trained = train_experiment(
+        X_train, X_test, y_train, y_test, random_state=random_state, use_smote=True
+    )
 
-    report_df = pd.DataFrame(results)
-    report_df = report_df.sort_values(
-        by=["meets_recall_requirement", "meets_f1_requirement", "f1_high", "recall_high", "f1_weighted"],
-        ascending=False,
-    ).reset_index(drop=True)
+    report_df = report_smote_df.copy()
 
     best_name = report_df.iloc[0]["model"]
     best_model = trained[best_name]
@@ -158,6 +214,26 @@ def train_all(
     for name, pipe in trained.items():
         joblib.dump(pipe, artifact_dir / f"{name}.joblib")
     report_df.to_csv(artifact_dir / "model_comparison.csv", index=False)
+    report_baseline_df.to_csv(artifact_dir / "model_comparison_baseline.csv", index=False)
+    report_smote_df.to_csv(artifact_dir / "model_comparison_smote.csv", index=False)
+
+    comparison = report_baseline_df[["model", "accuracy", "f1_weighted", "recall_high", "f1_high"]].merge(
+        report_smote_df[["model", "accuracy", "f1_weighted", "recall_high", "f1_high"]],
+        on="model",
+        suffixes=("_baseline", "_smote"),
+    )
+    comparison = comparison.sort_values(by="model").reset_index(drop=True)
+    comparison.to_csv(artifact_dir / "model_comparison_before_after.csv", index=False)
+
+    class_balance_report = {
+        "train_class_distribution_before_smote": {str(int(k)): int(v) for k, v in class_distribution.items()},
+        "smote_target_distribution": smote_target_distribution,
+        "label_mapping": {"Low": RISK_TO_INT["Low"], "Medium": RISK_TO_INT["Medium"], "High": RISK_TO_INT["High"]},
+        "strategy_note": "SMOTE generates minority classes (Low/High) to match Medium count on training data.",
+    }
+    with (artifact_dir / "class_balance_report.json").open("w", encoding="utf-8") as f:
+        json.dump(class_balance_report, f, indent=2)
+
     with (artifact_dir / "feature_importance.json").open("w", encoding="utf-8") as f:
         json.dump(feature_importance, f, indent=2)
     with (artifact_dir / "feature_importance.csv").open("w", encoding="utf-8") as f:
@@ -172,9 +248,17 @@ def train_all(
         "metrics": {
             "recall_high": float(report_df.iloc[0]["recall_high"]),
             "f1_high": float(report_df.iloc[0]["f1_high"]),
+            "accuracy": float(report_df.iloc[0]["accuracy"]),
+            "precision_weighted": float(report_df.iloc[0]["precision_weighted"]),
             "f1_weighted": float(report_df.iloc[0]["f1_weighted"]),
             "recall_weighted": float(report_df.iloc[0]["recall_weighted"]),
             "false_negative_rate_high": float(1.0 - report_df.iloc[0]["recall_high"]),
+        },
+        "training_notes": {
+            "split_strategy": "Stratified train/test split before resampling",
+            "imbalance_strategy": "SMOTE on training folds only (Low/High oversampled to Medium count)",
+            "train_class_distribution": {str(int(k)): int(v) for k, v in class_distribution.items()},
+            "smote_target_distribution": smote_target_distribution,
         },
     }
     with (artifact_dir / "model_metadata.json").open("w", encoding="utf-8") as f:
